@@ -22,7 +22,7 @@ Google-Konto synchronisiert. Es gibt keinen Server und keine externen Dienste.
 
 ## Installation
 
-1. Repository klonen oder als ZIP herunterladen und an einen **festen Ort** legen.
+1. Repository klonen (`git clone https://github.com/ronmueller/chrome-cockpit.git`) oder als ZIP herunterladen und an einen **festen Ort** legen.
 2. In Chrome `chrome://extensions` öffnen und oben rechts den **Entwicklermodus** einschalten.
 3. **Entpackte Erweiterung laden** wählen und den Ordner [`extension/`](extension/) angeben.
 4. Einen neuen Tab öffnen. Fragt Chrome «Diese Seite behalten?», mit **Behalten** bestätigen.
@@ -186,7 +186,8 @@ cockpit/
 │   └── smoke.js        # automatischer Test mit Playwright
 ├── scripts/
 │   └── pack.sh         # erstellt dist/cockpit.zip
-└── CHANGELOG.md
+├── CHANGELOG.md
+└── LICENSE
 ```
 
 Reines HTML/CSS/JavaScript ohne Build-Schritt und ohne Abhängigkeiten.
@@ -209,3 +210,7 @@ Reines HTML/CSS/JavaScript ohne Build-Schritt und ohne Abhängigkeiten.
 
 - [docs/architektur.md](docs/architektur.md) – Aufbau, Datenmodell und wichtige Abläufe
 - [CHANGELOG.md](CHANGELOG.md) – Versionen und Änderungen
+
+## Lizenz
+
+[MIT](LICENSE)
