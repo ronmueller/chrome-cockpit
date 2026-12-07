@@ -37,9 +37,8 @@ const DEFAULTS = {
   area: 'privat',
   startArea: 'last',
   newTab: false,
-  theme: 'auto',
   autoOpenTabs: 'off',
-  design: 'kacheln',
+  design: 'studio',
   layout: 'liste',
 };
 let settings = structuredClone(DEFAULTS);
@@ -66,6 +65,12 @@ async function loadSettings() {
   ignored = { dupes: [], tips: [], ...(l.ignored || {}) };
   if (settings.startArea !== 'last') settings.area = settings.startArea;
   if (((s.settings || {}).v || 1) < 3) { settings.layout = 'liste'; settings.v = 3; saveSettings(); }
+  if (((s.settings || {}).v || 1) < 4) {
+    if (!['studio', 'studio-dark', 'klar'].includes(settings.design)) settings.design = 'studio';
+    delete settings.theme;
+    settings.v = 4;
+    saveSettings();
+  }
   collapsed = (await chrome.storage.local.get('collapsed')).collapsed || {};
   savedCols = (await chrome.storage.local.get('cols')).cols || {};
 }
@@ -74,10 +79,9 @@ const saveIgnored = () => chrome.storage.local.set({ ignored });
 
 function applyTheme() {
   const r = document.documentElement;
-  r.classList.toggle('theme-dark', settings.theme === 'dark');
-  r.classList.toggle('theme-light', settings.theme === 'light');
-  const designs = ['studio', 'studio-dark', 'klar', 'kacheln', 'glas', 'aurora', 'bento'];
-  const d = designs.includes(settings.design) ? settings.design : 'kacheln';
+  r.classList.remove('theme-dark', 'theme-light');
+  const designs = ['studio', 'studio-dark', 'klar'];
+  const d = designs.includes(settings.design) ? settings.design : 'studio';
   for (const x of designs) document.body.classList.toggle('design-' + x, x === d);
 }
 
@@ -1334,7 +1338,6 @@ function openSettings() {
   folderOptions(f['folder-geschaeft'], settings.folders.geschaeft, { withNew: '+ Neuer Ordner «Geschäft» in der Lesezeichenleiste' });
   f.startArea.value = settings.startArea;
   f.newTab.value = String(settings.newTab);
-  f.theme.value = settings.theme;
   f.design.value = settings.design;
   f.layout.value = settings.layout;
   dlg.returnValue = '';
@@ -1343,7 +1346,6 @@ function openSettings() {
     if (dlg.returnValue !== 'ok') return;
     settings.startArea = f.startArea.value;
     settings.newTab = f.newTab.value === 'true';
-    settings.theme = f.theme.value;
     settings.design = f.design.value;
     settings.layout = f.layout.value;
     applyTheme();

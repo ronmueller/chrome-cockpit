@@ -37,13 +37,13 @@ synchronisierte Leiste: `folderType === 'bookmarks-bar' && syncing`).
 
 | Schlüssel | Bereich | Inhalt |
 |---|---|---|
-| `settings` | sync | `folders{privat,geschaeft}`, `area`, `startArea`, `newTab`, `theme`, `design`, `layout`, `autoOpenTabs`, `v` (Migrationsstand) |
+| `settings` | sync | `folders{privat,geschaeft}`, `area`, `startArea`, `newTab`, `design`, `layout`, `autoOpenTabs`, `v` (Migrationsstand) |
 | `tabsets` | sync | `{ privat: [{url,title}], geschaeft: [...] }` |
 | `collapsed` | local | `{ ordnerId: true/false }` – fehlt ein Eintrag: Gruppen offen, Untergruppen zugeklappt |
 | `cols` | local | `{ 'bereich:spaltenzahl': { ordnerId: spaltenIndex } }` |
 | `ignored` | local | `{ dupes: [schlüssel], tips: [schlüssel] }` |
 
-`settings.v` steuert einmalige Migrationen (v3: Wechsel der Standardansicht auf «Liste»).
+`settings.v` steuert einmalige Migrationen (v3: Standardansicht «Liste»; v4: alte Designs → «Studio»).
 
 ## Wichtige Abläufe
 
@@ -129,10 +129,11 @@ nach `settings.autoOpenTabs` die Sets.
 `newtab.css` ist in Schichten aufgebaut, spätere Blöcke überschreiben frühere:
 
 1. Basis, Variablen, Kopfzeile, Karten, Dialoge, Panels
-2. Designs «Kacheln» und «Glas»
-3. Version 2: kompakte Kopfzeile, Liste/Kacheln
-4. Version 3: Spalten per JavaScript, Zuklappen
-5. Gruppenfarben (`--g`) und Designs «Aurora» und «Bento»
+2. Kompakte Kopfzeile, Liste/Kacheln (`.layout-tiles`)
+3. Spalten per JavaScript, Zuklappen
+4. Gruppenfarben (`--g`)
+5. Designs `.design-studio` (Standard), `.design-studio-dark`, `.design-klar`
+   inkl. Farbverlauf je Bereich (`--tint-1…3`)
 6. Struktur-Assistent, Tab-Sets
 
 Jedes Design setzt dieselben Variablen (`--head-text`, `--chip-*`, `--search-*`,

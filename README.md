@@ -8,7 +8,7 @@ Die Lesezeichen bleiben normale Chrome-Lesezeichen. Jede Änderung im Cockpit ge
 über die Chrome-API in die Lesezeichen und wird von Chrome wie gewohnt über das
 Google-Konto synchronisiert. Es gibt keinen Server und keine externen Dienste.
 
-![Cockpit im Design «Aurora»](docs/screenshot-aurora.png)
+![Cockpit im Design «Studio»](docs/screenshot-studio.png)
 
 ## Inhalt
 
@@ -47,7 +47,8 @@ Google-Konto synchronisiert. Es gibt keinen Server und keine externen Dienste.
   Links direkt im Bereichsordner erscheinen in der Gruppe **Allgemein**.
 - Gruppen und Untergruppen lassen sich **zuklappen**; der Zustand bleibt beim nächsten
   Start erhalten. Untergruppen starten zugeklappt und bleiben so, bis du sie aufklappst.
-- Jede Gruppe hat eine eigene **Farbe** und ein **Themen-Symbol** (🚒, 🏠, 💻, 🛒 …).
+- Beim Bearbeiten springt die Seite nicht: Scroll-Position und Höhe bleiben erhalten.
+- Jede Gruppe hat eine eigene **Farbe** (Farbpunkt).
 - Spaltenlayout: neue Gruppen kommen in die kürzeste Spalte, die Anordnung bleibt danach
   stabil (Auf-/Zuklappen verschiebt nichts) und wird gespeichert.
 
@@ -115,15 +116,17 @@ Einstellungen (⚙) → *Design*:
 
 | Design | Beschreibung |
 |---|---|
-| Aurora | dunkel, langsam bewegter Farbverlauf, Glaskarten mit Leuchtrand in Gruppenfarbe |
-| Bento | hell, Karten in Gruppenfarbe getönt, verspielt |
-| Kacheln | farbige Kopfzeile, helle oder dunkle Karten (folgt System oder Wahl) |
-| Glas | farbiger Verlaufshintergrund, halbtransparente Karten |
+| **Studio** (Standard) | hell, Karten mit feinem Rahmen, dezenter Farbverlauf im Hintergrund |
+| Studio dunkel | dasselbe in Dunkel |
+| Klar | ohne Kartenrahmen, nur Überschriften mit Linie, sehr ruhig |
 
-![Design «Bento»](docs/screenshot-bento.png)
+Jede Gruppe hat einen Farbpunkt; der Hintergrund ist je Bereich eingefärbt
+(Privat türkis/grün, Geschäft blau/violett). Im Bearbeiten-Modus erscheinen die Knöpfe
+einer Zeile erst beim Überfahren mit der Maus.
+
+![Design «Studio dunkel»](docs/screenshot-studio-dunkel.png)
 
 Zusätzlich: *Links anzeigen als* **Liste** (Standard, kompakt) oder **Kacheln** (grosse Icons).
-Privat und Geschäft haben je eine eigene Akzentfarbe.
 
 ### Weitere Einstellungen
 

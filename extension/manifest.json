@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Cockpit",
-  "version": "4.0.1",
+  "version": "4.1.0",
   "description": "Cockpit: deine Startseite mit Chrome-Lesezeichen (Privat/Geschäft), Aufräumhilfe und angepinnten Tab-Sets.",
   "chrome_url_overrides": {
     "newtab": "newtab.html"

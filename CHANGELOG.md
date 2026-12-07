@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.1.0
+- Neue Designs «Studio» (Standard), «Studio dunkel» und «Klar»: ruhige Grautöne,
+  feine Linien, Farbpunkte statt Emojis, dezenter Farbverlauf je Bereich.
+- Alte Designs «Aurora», «Bento», «Kacheln» und «Glas» entfernt; gespeicherte
+  Einstellungen wechseln automatisch auf «Studio».
+- Bearbeiten-Modus: Knöpfe einfarbig und erst beim Überfahren einer Zeile sichtbar.
+- Fehler behoben: Die Seite springt beim Verschieben im Bearbeiten-Modus nicht mehr.
+
 ## 4.0.1
 - Untergruppen starten immer zugeklappt; aufgeklappte bleiben offen (pro Computer gemerkt).
 
