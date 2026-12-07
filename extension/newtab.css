@@ -735,3 +735,64 @@ dialog.struct:not([open]) { display: none; }
 :is(.design-studio, .design-studio-dark, .design-klar).editing .link:hover .handle { opacity: 1; }
 :is(.design-studio, .design-studio-dark, .design-klar) .add-link { border-radius: 6px; border-style: dashed; font-size: 12.5px; }
 :is(.design-studio, .design-studio-dark, .design-klar) .add-group { border-radius: 10px; border-width: 1px; }
+
+/* Dezenter Farbverlauf im Hintergrund (je Bereich), Kopfzeile halbtransparent */
+.design-studio {
+  --tint-1: #5eead4; --tint-2: #a5b4fc; --tint-3: #fde68a;
+  background:
+    radial-gradient(900px 520px at 0% 0%, color-mix(in srgb, var(--tint-1) 38%, transparent), transparent 70%),
+    radial-gradient(800px 560px at 100% 10%, color-mix(in srgb, var(--tint-2) 34%, transparent), transparent 70%),
+    radial-gradient(900px 600px at 70% 100%, color-mix(in srgb, var(--tint-3) 30%, transparent), transparent 70%),
+    #f6f7f9;
+  background-attachment: fixed;
+}
+.design-studio[data-area="geschaeft"] { --tint-1: #93c5fd; --tint-2: #c4b5fd; --tint-3: #a5f3fc; }
+.design-studio-dark {
+  --tint-1: #0d9488; --tint-2: #4f46e5; --tint-3: #be185d;
+  background:
+    radial-gradient(900px 520px at 0% 0%, color-mix(in srgb, var(--tint-1) 22%, transparent), transparent 70%),
+    radial-gradient(800px 560px at 100% 10%, color-mix(in srgb, var(--tint-2) 22%, transparent), transparent 70%),
+    radial-gradient(900px 600px at 70% 100%, color-mix(in srgb, var(--tint-3) 12%, transparent), transparent 70%),
+    #09090b;
+  background-attachment: fixed;
+}
+.design-studio-dark[data-area="geschaeft"] { --tint-1: #2563eb; --tint-2: #7c3aed; --tint-3: #0891b2; }
+.design-klar {
+  --tint-1: #99f6e4; --tint-2: #c7d2fe;
+  background:
+    radial-gradient(1000px 600px at 0% 0%, color-mix(in srgb, var(--tint-1) 30%, transparent), transparent 70%),
+    radial-gradient(900px 600px at 100% 100%, color-mix(in srgb, var(--tint-2) 32%, transparent), transparent 70%),
+    #fbfbfc;
+  background-attachment: fixed;
+}
+.design-klar[data-area="geschaeft"] { --tint-1: #bfdbfe; --tint-2: #ddd6fe; }
+:is(.design-studio, .design-klar) .top { background: rgb(255 255 255 / .72); backdrop-filter: blur(16px) saturate(140%); border-bottom-color: rgb(0 0 0 / .06); }
+.design-studio-dark .top { background: rgb(9 9 11 / .6); backdrop-filter: blur(16px) saturate(140%); }
+.design-studio .card { box-shadow: 0 1px 2px rgb(0 0 0 / .04), 0 4px 14px rgb(15 23 42 / .04); }
+.design-studio-dark .card { background: rgb(19 19 22 / .82); backdrop-filter: blur(10px); }
+.design-klar .top .search input, .design-studio .top .search input { background: rgb(255 255 255 / .8); border: 1px solid rgb(0 0 0 / .06); }
+
+/* Farbverlauf kräftiger */
+.design-studio {
+  background:
+    radial-gradient(1100px 700px at 0% 0%, color-mix(in srgb, var(--tint-1) 60%, transparent), transparent 72%),
+    radial-gradient(1000px 700px at 100% 0%, color-mix(in srgb, var(--tint-2) 55%, transparent), transparent 72%),
+    radial-gradient(1200px 800px at 60% 110%, color-mix(in srgb, var(--tint-3) 50%, transparent), transparent 72%),
+    #f3f4f7;
+  background-attachment: fixed;
+}
+.design-studio-dark {
+  background:
+    radial-gradient(1100px 700px at 0% 0%, color-mix(in srgb, var(--tint-1) 38%, transparent), transparent 72%),
+    radial-gradient(1000px 700px at 100% 0%, color-mix(in srgb, var(--tint-2) 40%, transparent), transparent 72%),
+    radial-gradient(1200px 800px at 60% 110%, color-mix(in srgb, var(--tint-3) 26%, transparent), transparent 72%),
+    #0b0b0f;
+  background-attachment: fixed;
+}
+.design-klar {
+  background:
+    radial-gradient(1200px 750px at 0% 0%, color-mix(in srgb, var(--tint-1) 55%, transparent), transparent 72%),
+    radial-gradient(1100px 750px at 100% 100%, color-mix(in srgb, var(--tint-2) 55%, transparent), transparent 72%),
+    #f8f9fb;
+  background-attachment: fixed;
+}
