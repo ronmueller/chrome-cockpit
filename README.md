@@ -69,16 +69,17 @@ Panel **Aufräumen** (Zahl am Knopf = offene Duplikate und Gruppier-Vorschläge)
 | Abschnitt | Was es findet |
 |---|---|
 | Nach Thema ordnen | Startet den Struktur-Assistenten (siehe unten) |
-| Doppelte Einträge | Gleiche Adressen, auch mit/ohne `www`, `https`, Schrägstrich oder Tracking-Anhang (`utm_…`). Unterschiede in der Adresse sind **gelb markiert**; pro Eintrag Ordner, Datum (und mit Verlauf: Besuche). «Diesen behalten» löscht die anderen. |
-| Ähnliche Links | Gleiche Seite (Host + Pfad), aber andere Parameter oder Anker |
-| Gruppen zusammenführen | Gleicher/ähnlicher Gruppenname, gleiche Websites, kleine Gruppen, Gruppen mit nur einem Link. Beide Gruppen werden nebeneinander gezeigt, die Richtung ist wählbar. |
-| Links einer Gruppe zuordnen | Lose Links, deren Website oder Name zu einer Gruppe passt; mehrere Links derselben Website → neue Gruppe |
+| Doppelte Einträge | Gleiche Adressen innerhalb eines Bereichs, auch mit/ohne `www`, `https`, Schrägstrich oder Tracking-Anhang (`utm_…`). Unterschiede in der Adresse sind **gelb markiert**; pro Eintrag Ordner, Datum (und mit Verlauf: Besuche). «Diesen behalten» löscht die anderen. |
+| Ähnliche Links | Gleiche Seite (Host + Pfad), aber andere Parameter oder Anker – ebenfalls nur innerhalb eines Bereichs |
+| Gruppen zusammenführen | Gleicher/ähnlicher Gruppenname, **ähnlicher Inhalt** (Themen, Begriffe in den Titeln, Websites – auch bei ganz verschiedenen Namen), gleiche Websites, kleine Gruppen, Gruppen mit nur einem Link. Beide Gruppen werden nebeneinander gezeigt; Richtung wählbar oder «Als Untergruppe» einordnen. |
+| Links einer Gruppe zuordnen | Links, deren Website, Name oder **Inhalt** besser zu einer anderen Gruppe passt (z.B. ein GitHub-Link in «Freizeit» → «Coding»); mehrere lose Links derselben Website → neue Gruppe |
 | Kürzere Namen | z.B. «Posteingang – Gmail» → «Posteingang», Adressen als Name → Website-Name |
 | Alphabetisch sortieren | Gruppen, deren Links nicht sortiert sind |
 | Leere Gruppen | Ordner ohne Inhalt |
 | Nutzung (optional) | Mit Zugriff auf den Verlauf: Sortierung nach Häufigkeit, Links ohne Besuch in 90 Tagen |
 | Nicht zugeordnet | Lesezeichen ausserhalb von Privat/Geschäft, mit einem Klick einsortieren |
 
+**Privat und Geschäft werden nie miteinander verglichen** – weder bei Duplikaten noch beim Zusammenführen.
 Jeder Vorschlag lässt sich **übernehmen** oder **ignorieren** (wird gemerkt); viele
 Abschnitte haben «Alle übernehmen».
 
@@ -178,6 +179,7 @@ cockpit/
 │   ├── newtab.css      # Layout und alle Designs
 │   ├── newtab.js       # Kern: Darstellung, Bearbeiten, Rückgängig, Suche, Aufräumen, Einstellungen
 │   ├── structure.js    # Struktur-Assistent, Themen und Stichworte (TOPICS)
+│   ├── content.js      # Inhaltsprofile: ähnliche Gruppen, Links am falschen Ort
 │   ├── tabsets.js      # Tab-Sets: speichern/öffnen (Seite und Hintergrundskript)
 │   ├── pinned.js       # Panel «Angepinnte Tabs»
 │   ├── background.js   # Service Worker: Tab-Sets beim Chrome-Start öffnen

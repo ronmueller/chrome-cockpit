@@ -6,8 +6,9 @@ in dieser Reihenfolge als klassische Skripte (gemeinsamer globaler Gültigkeitsb
 
 1. `newtab.js` – Kern
 2. `structure.js` – Struktur-Assistent und Themen (nutzt Hilfsfunktionen aus `newtab.js`)
-3. `tabsets.js` – Tab-Set-Logik ohne DOM (auch vom Hintergrundskript genutzt)
-4. `pinned.js` – Panel «Angepinnte Tabs»
+3. `content.js` – Inhaltsprofile für das Aufräumen (nutzt `topicScores` aus `structure.js`)
+4. `tabsets.js` – Tab-Set-Logik ohne DOM (auch vom Hintergrundskript genutzt)
+5. `pinned.js` – Panel «Angepinnte Tabs»
 
 `background.js` ist der Service Worker; er lädt `tabsets.js` per `importScripts`.
 
@@ -95,6 +96,16 @@ löschen) vollständig.
   Adressen; nur angezeigt, wenn eine Variante ohne Parameter existiert oder Titel gleich sind.
 - **Markierte Unterschiede:** `urlWithDiff()` vergleicht zeichenweise mit einer anderen
   Variante (längste gemeinsame Teilfolge) und markiert die abweichenden Zeichen.
+- **Bereiche getrennt:** Alle Vergleiche (Duplikate, ähnliche Links, Zusammenführen,
+  Verschieben) laufen nur innerhalb von Privat bzw. Geschäft; Schlüssel werden mit
+  dem Bereich vorangestellt (`areaOfNode`).
+- **Inhaltsprofile (`content.js`):** Pro Gruppe ein TF-IDF-Vektor aus Thema je Link
+  (Gewicht 3, aus `topicScores`), Website (1.5) und Begriffen ≥ 4 Zeichen aus den Titeln
+  (1, ohne Stoppwörter). Kosinus-Ähnlichkeit ≥ 0.42 und gemeinsames Thema (oder
+  ≥ 3 gemeinsame Merkmale) → Vorschlag «Ähnlicher Inhalt» mit Begründung.
+- **Links am falschen Ort (`computeContentMoves`):** Hat ein Link ein Thema, das in
+  seiner Gruppe ≤ 25 % ausmacht, und prägt dieses Thema eine andere Gruppe (≥ 50 %,
+  ≥ 3 Links), wird Verschieben vorgeschlagen.
 - **Zusammenführen (`computeMerges`):** Paare von Ordnern (ohne Vorfahren-Beziehung) mit
   gleichem Namensstamm, ähnlichem Namen, ≥ 2 gemeinsamen Websites (Jaccard ≥ 0.34) oder
   kleiner Gruppe, deren Websites in der anderen vorkommen. Pro Quellgruppe nur der beste

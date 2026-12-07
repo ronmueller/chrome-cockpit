@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.2.0
+- Aufräumen nach Inhalt: Gruppen mit ähnlichem Inhalt (Themen, Begriffe, Websites)
+  werden zum Zusammenführen vorgeschlagen, auch bei verschiedenen Namen – mit Begründung.
+- Links, die inhaltlich besser in eine andere Gruppe passen, werden zum Verschieben vorgeschlagen.
+- Neue Option «Als Untergruppe von …» statt Zusammenführen.
+- Privat und Geschäft werden nie verglichen (Duplikate, ähnliche Links, Zusammenführen).
+
 ## 4.1.0
 - Neue Designs «Studio» (Standard), «Studio dunkel» und «Klar»: ruhige Grautöne,
   feine Linien, Farbpunkte statt Emojis, dezenter Farbverlauf je Bereich.

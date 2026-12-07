@@ -1025,20 +1025,23 @@ const normTitle = (t) => (t || '').toLowerCase().replace(/[^a-z0-9äöüéèà]+
 
 function findDuplicates() {
   const exact = new Map();
+  // Privat und Geschäft werden nie miteinander verglichen
+  const scope = (n) => (areaOfNode(n.id) || 'none') + '|';
   for (const n of allNodes()) {
     if (!n.url) continue;
-    const k = normUrl(n.url);
+    const k = scope(n) + normUrl(n.url);
     if (!exact.has(k)) exact.set(k, []);
     exact.get(k).push(n);
   }
+  const plain = (k) => k.slice(k.indexOf('|') + 1);
   const dupes = [...exact]
-    .filter(([k, l]) => l.length > 1 && !ignored.dupes.includes(k))
+    .filter(([k, l]) => l.length > 1 && !ignored.dupes.includes(k) && !ignored.dupes.includes(plain(k)))
     .map(([key, list]) => ({ key, list }));
 
   // Ähnlich: gleiche Seite (Host + Pfad), aber andere Parameter oder Anker
   const pages = new Map();
   for (const [, l] of exact) {
-    const pk = pageKey(l[0].url);
+    const pk = scope(l[0]) + pageKey(l[0].url);
     if (!pages.has(pk)) pages.set(pk, []);
     pages.get(pk).push(...l);
   }
@@ -1143,6 +1146,7 @@ function computeMerges() {
       const A = folders[i];
       const B = folders[j];
       if (isInside(A.f.id, B.f.id) || isInside(B.f.id, A.f.id)) continue;
+      if ((areaOfNode(A.f.id) || 'none') !== (areaOfNode(B.f.id) || 'none')) continue; // Privat ≠ Geschäft
       // kleinere Gruppe wird in die grössere verschoben
       const [src, tgt] = A.links.length <= B.links.length ? [A, B] : [B, A];
       const shared = [...src.hosts].filter((x) => tgt.hosts.has(x));
@@ -1159,6 +1163,7 @@ function computeMerges() {
       }
     }
   }
+  if (typeof contentMergeOffers === 'function') contentMergeOffers(folders, offer);
   const merges = [...best.values()].sort((a, b) => b.score - a.score);
 
   // Gruppen mit nur einem Link auflösen
@@ -1195,7 +1200,13 @@ let tidyCache = { dupes: [], similar: [], merges: [], tips: [], unassigned: [] }
 
 function updateTidy() {
   const { dupes, similar } = findDuplicates();
-  tidyCache = { dupes, similar, merges: computeMerges(), tips: computeTips(), unassigned: findUnassigned() };
+  const tips = computeTips();
+  if (typeof computeContentMoves === 'function') {
+    const known = new Set(tips.map((t) => t.key));
+    const movedLinks = new Set(tips.filter((t) => t.cat === 'move').map((t) => t.key.split(':')[1]));
+    for (const t of computeContentMoves()) if (!known.has(t.key) && !movedLinks.has(t.key.split(':')[1])) tips.push(t);
+  }
+  tidyCache = { dupes, similar, merges: computeMerges(), tips, unassigned: findUnassigned() };
   const relevant = dupes.length + similar.length + tidyCache.merges.length + tidyCache.tips.filter((t) => t.cat === 'move').length;
   const badge = $('#tidy-count');
   badge.textContent = relevant > 999 ? '999+' : relevant;
@@ -1259,8 +1270,11 @@ function renderTidy() {
       m.flatten ? null : h('button', { type: 'button', class: 'secondary',
         onclick: () => act(`«${m.tgt.f.title}» in «${m.src.f.title}» zusammengeführt`, (undo) => opMerge(m.tgt.f.id, m.src.f.id, undo)) },
         `Alles nach «${m.src.f.title}»`),
+      m.flatten ? null : h('button', { type: 'button', class: 'secondary', title: 'Gruppe bleibt erhalten und wird eine Ebene tiefer einsortiert',
+        onclick: () => act(`«${m.src.f.title}» unter «${m.tgt.f.title}» eingeordnet`, (undo) => opMove(m.src.f.id, m.tgt.f.id, null, undo)) },
+        `Als Untergruppe von «${m.tgt.f.title}»`),
       ignoreBtn(m.key)))),
-  'Gruppen mit gleichem oder ähnlichem Namen, mit denselben Websites oder mit nur einem Link. Die Links werden verschoben, die leere Gruppe gelöscht.', true));
+  'Gruppen mit gleichem oder ähnlichem Namen, ähnlichem Inhalt (Themen, Begriffe, Websites) oder mit nur einem Link – immer nur innerhalb von Privat bzw. Geschäft. Zusammenführen verschiebt die Links und löscht die leere Gruppe; «Als Untergruppe» behält die Gruppe.', true));
 
   const tipEl = (t) => h('div', { class: 'tip compact' },
     h('div', { class: 'what' }, t.what, h('span', { class: 'area-tag' }, areaLabel(t.area))),
@@ -1273,7 +1287,7 @@ function renderTidy() {
     onclick: () => act(`${list.length} Vorschläge übernommen`, async (undo) => { for (const t of list) await t.apply(undo); }) }, label);
 
   body.append(section('move', 'Links einer Gruppe zuordnen', cat('move').map(tipEl),
-    'Lose Links, deren Website oder Name zu einer bestehenden Gruppe passt, oder mehrere Links derselben Website.', true,
+    'Links, deren Website, Name oder Inhalt besser zu einer anderen Gruppe passt, oder mehrere lose Links derselben Website.', true,
     bulkBtn('Alle übernehmen', cat('move'))));
   body.append(section('title', 'Kürzere Namen', cat('title').map(tipEl),
     'Seitentitel mit angehängtem Website-Namen oder Adressen als Name.', false, bulkBtn('Alle umbenennen', cat('title'))));
