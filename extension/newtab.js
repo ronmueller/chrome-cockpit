@@ -358,6 +358,11 @@ async function refresh() {
 }
 
 function render() {
+  // Beim Neuaufbau ist das Board kurz leer: Höhe und Scroll-Position festhalten,
+  // sonst setzt der Browser die Seite nach oben und alles springt.
+  const boardEl = $('#board');
+  const keepY = window.scrollY;
+  boardEl.style.minHeight = boardEl.offsetHeight + 'px';
   document.body.dataset.area = settings.area;
   document.body.classList.toggle('editing', editMode);
   // Kachelansicht nur zum Anschauen; im Bearbeitungsmodus immer Liste (einfacher zu ziehen/umbenennen)
@@ -383,6 +388,8 @@ function render() {
   }
   applyFilter();
   layoutBoard();
+  boardEl.style.minHeight = '';
+  if (Math.abs(window.scrollY - keepY) > 1) window.scrollTo(0, keepY);
   updateCollapseButton();
   if (typeof updatePinBadge === 'function') updatePinBadge();
   updateTidy();
