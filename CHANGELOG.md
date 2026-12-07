@@ -1,5 +1,8 @@
 # Changelog
 
+## 4.0.1
+- Untergruppen starten immer zugeklappt; aufgeklappte bleiben offen (pro Computer gemerkt).
+
 ## 4.0.0 – Cockpit
 - Neuer Name «Cockpit» (Erweiterung und Tab-Titel).
 - Tab-Sets: angepinnte Tabs pro Bereich speichern, mit einem Klick angepinnt öffnen

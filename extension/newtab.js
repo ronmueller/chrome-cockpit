@@ -465,7 +465,8 @@ function renderSub(folder) {
   handle.addEventListener('dragstart', (e) => startDrag(e, 'link', folder.id, li));
   handle.addEventListener('dragend', endDrag);
   const count = [...allNodes(folder)].filter((n) => n.url).length;
-  const isCollapsed = folder.id in collapsed ? collapsed[folder.id] : count > 12;
+  // Untergruppen starten zugeklappt – aufklappen entscheidet der Benutzer (wird gemerkt)
+  const isCollapsed = folder.id in collapsed ? collapsed[folder.id] : true;
   li.classList.toggle('collapsed', isCollapsed);
   const toggle = () => { collapsed[folder.id] = !li.classList.contains('collapsed'); li.classList.toggle('collapsed'); saveCollapsed(); };
   title.append(handle,

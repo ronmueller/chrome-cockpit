@@ -46,7 +46,7 @@ Google-Konto synchronisiert. Es gibt keinen Server und keine externen Dienste.
 - Jeder Unterordner wird zu einer **Gruppe** (Karte), tiefere Ordner zu **Untergruppen**.
   Links direkt im Bereichsordner erscheinen in der Gruppe **Allgemein**.
 - Gruppen und Untergruppen lassen sich **zuklappen**; der Zustand bleibt beim nächsten
-  Start erhalten. Untergruppen mit mehr als 12 Links starten zugeklappt.
+  Start erhalten. Untergruppen starten zugeklappt und bleiben so, bis du sie aufklappst.
 - Jede Gruppe hat eine eigene **Farbe** und ein **Themen-Symbol** (🚒, 🏠, 💻, 🛒 …).
 - Spaltenlayout: neue Gruppen kommen in die kürzeste Spalte, die Anordnung bleibt danach
   stabil (Auf-/Zuklappen verschiebt nichts) und wird gespeichert.

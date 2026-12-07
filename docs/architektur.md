@@ -39,7 +39,7 @@ synchronisierte Leiste: `folderType === 'bookmarks-bar' && syncing`).
 |---|---|---|
 | `settings` | sync | `folders{privat,geschaeft}`, `area`, `startArea`, `newTab`, `theme`, `design`, `layout`, `autoOpenTabs`, `v` (Migrationsstand) |
 | `tabsets` | sync | `{ privat: [{url,title}], geschaeft: [...] }` |
-| `collapsed` | local | `{ ordnerId: true/false }` – fehlt ein Eintrag, gilt die Voreinstellung |
+| `collapsed` | local | `{ ordnerId: true/false }` – fehlt ein Eintrag: Gruppen offen, Untergruppen zugeklappt |
 | `cols` | local | `{ 'bereich:spaltenzahl': { ordnerId: spaltenIndex } }` |
 | `ignored` | local | `{ dupes: [schlüssel], tips: [schlüssel] }` |
 
