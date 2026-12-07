@@ -1,0 +1,35 @@
+# Changelog
+
+## 4.0.0 – Cockpit
+- Neuer Name «Cockpit» (Erweiterung und Tab-Titel).
+- Tab-Sets: angepinnte Tabs pro Bereich speichern, mit einem Klick angepinnt öffnen
+  (ohne Doppelte), optional automatisch beim Start von Chrome; Sets im Google-Konto.
+- 📌-Knopf an Links im Bearbeiten-Modus.
+- Neue Berechtigung `tabs`, Hintergrundskript `background.js`.
+
+## 3.1.0
+- Gruppen jederzeit am Titel ziehen: vor/nach andere Gruppen oder ans Spaltenende.
+- Spalten-Anordnung wird gespeichert.
+- Knopf und Taste `C`: alle Gruppen zu-/aufklappen; Zustand bleibt beim Start erhalten.
+
+## 3.0.0
+- Spalten bleiben beim Auf-/Zuklappen stabil.
+- Gruppenfarben und Themen-Symbole.
+- Neue Designs «Aurora» (dunkel) und «Bento» (hell).
+- Struktur-Assistent «Nach Thema ordnen» mit Vorschau.
+- `⤴` löst Gruppen im Bearbeiten-Modus auf.
+
+## 2.1.0
+- Spaltenlayout per JavaScript (kürzeste Spalte), keine leeren Spalten mehr.
+- Gruppen und Untergruppen zuklappbar; grosse Untergruppen starten zugeklappt.
+- Migration auf «Liste» als Standardansicht korrigiert.
+
+## 2.0.0
+- Kompakte Kopfzeile, Liste als Standard, kleinere Kacheln mit zweizeiligen Namen.
+- Aufräumen: Unterschiede in Adressen markiert, ähnliche Links, «Diesen behalten».
+- Vorschläge zum Zusammenführen von Gruppen; Zuordnung loser Links per Name.
+- Rückgängig stellt auch zusammengesetzte Aktionen vollständig wieder her.
+
+## 1.x
+- Erste Version: Lesezeichen nach Privat/Geschäft, Bearbeiten, Drag & Drop, Rückgängig,
+  Duplikate und Sortiervorschläge, Designs «Kacheln» und «Glas», HTML-Export.

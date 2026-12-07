@@ -1,0 +1,6 @@
+dist/
+node_modules/
+tests/.profile/
+*.log
+.DS_Store
+Thumbs.db

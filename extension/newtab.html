@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Cockpit</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body data-area="privat" class="design-kacheln">
+  <header class="top">
+    <nav class="areas" role="tablist" aria-label="Bereich">
+      <button type="button" role="tab" data-area="privat">Privat</button>
+      <button type="button" role="tab" data-area="geschaeft">Geschäft</button>
+    </nav>
+    <form id="search-form" class="search" autocomplete="off">
+      <svg class="search-ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="search" type="search" placeholder="Links filtern oder im Web suchen …" aria-label="Links filtern oder im Web suchen">
+      <kbd>/</kbd>
+    </form>
+    <div class="clock" title="">
+      <div id="time" class="time"></div>
+      <div class="clock-sub"><span id="greet" class="greet"></span> · <span id="date" class="date"></span></div>
+    </div>
+    <div class="tools">
+      <button type="button" id="btn-pins" class="tool" title="Angepinnte Tabs öffnen und verwalten">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="display:block"><path d="M9 3h6l-1 6 4 3v2h-5v7l-1 1-1-1v-7H6v-2l4-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        Tabs <span id="pin-count" class="badge" hidden></span>
+      </button>
+      <button type="button" id="btn-collapse" class="tool icon" title="Alle Gruppen zuklappen (Taste C)" aria-label="Alle Gruppen zuklappen">
+        <svg class="i-close" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="display:block"><path d="M7 4l5 5 5-5M7 20l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="i-open" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="display:block"><path d="M7 9l5-5 5 5M7 15l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" id="btn-edit" class="tool" title="Bearbeiten (Taste E)">Bearbeiten</button>
+      <button type="button" id="btn-tidy" class="tool" title="Doppelte Einträge und Sortierungsvorschläge">
+        Aufräumen <span id="tidy-count" class="badge" hidden></span>
+      </button>
+      <button type="button" id="btn-settings" class="tool icon" title="Einstellungen" aria-label="Einstellungen">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="display:block"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.4-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.7a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.4L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.4 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.7h4l.4-2.7a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>
+      </button>
+    </div>
+  </header>
+  <p id="search-hint" class="search-hint" hidden></p>
+
+  <!-- Platz für spätere Widgets (Wetter, Kalender, Notizen …) -->
+  <section id="widgets" class="widgets" hidden></section>
+
+  <main id="board" class="board" aria-live="polite"></main>
+
+  <aside id="tidy" class="drawer" hidden aria-label="Aufräumen">
+    <header class="drawer-head">
+      <h2>Aufräumen</h2>
+      <button type="button" class="close" id="tidy-close" aria-label="Schliessen">×</button>
+    </header>
+    <div id="tidy-body" class="drawer-body"></div>
+  </aside>
+
+  <aside id="pins" class="drawer" hidden aria-label="Angepinnte Tabs">
+    <header class="drawer-head">
+      <h2>📌 Angepinnte Tabs</h2>
+      <button type="button" class="close" id="pins-close" aria-label="Schliessen">×</button>
+    </header>
+    <div id="pins-body" class="drawer-body"></div>
+  </aside>
+
+  <dialog id="dlg-link">
+    <form method="dialog" id="form-link">
+      <h2 id="dlg-link-title">Link bearbeiten</h2>
+      <label>Name <input name="title" placeholder="leer = Name der Website"></label>
+      <label>Adresse <input name="url" type="text" required placeholder="https://"></label>
+      <label>Gruppe <select name="parent"></select></label>
+      <div class="actions">
+        <button type="button" value="cancel" class="secondary" data-close>Abbrechen</button>
+        <button type="submit" value="ok" class="primary">Speichern</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-settings">
+    <form method="dialog" id="form-settings">
+      <h2>Einstellungen</h2>
+      <fieldset>
+        <legend>Lesezeichenordner</legend>
+        <label>Privat <select name="folder-privat"></select></label>
+        <label>Geschäft <select name="folder-geschaeft"></select></label>
+        <p class="note">Jeder Unterordner wird auf der Startseite zu einer Gruppe.</p>
+      </fieldset>
+      <fieldset>
+        <legend>Anzeige</legend>
+        <label>Beim Öffnen zeigen
+          <select name="startArea">
+            <option value="last">Zuletzt gewählter Bereich</option>
+            <option value="privat">Privat</option>
+            <option value="geschaeft">Geschäft</option>
+          </select>
+        </label>
+        <label>Links öffnen
+          <select name="newTab">
+            <option value="false">im selben Tab</option>
+            <option value="true">in neuem Tab</option>
+          </select>
+        </label>
+        <label>Design
+          <select name="design">
+            <option value="kacheln">Kacheln – farbiger Kopfbereich</option>
+            <option value="glas">Glas – farbiger Hintergrund</option>
+            <option value="aurora">Aurora – dunkel mit Farbverlauf</option>
+            <option value="bento">Bento – hell und farbig</option>
+          </select>
+        </label>
+        <label>Links anzeigen als
+          <select name="layout">
+            <option value="kacheln">Kacheln (grosse Icons)</option>
+            <option value="liste">Liste (kompakt)</option>
+          </select>
+        </label>
+        <label>Hell / Dunkel (nur «Kacheln»)
+          <select name="theme">
+            <option value="auto">wie System</option>
+            <option value="light">hell</option>
+            <option value="dark">dunkel</option>
+          </select>
+        </label>
+      </fieldset>
+      <fieldset>
+        <legend>Sicherung</legend>
+        <button type="button" id="btn-export" class="secondary">Alle Lesezeichen als HTML sichern</button>
+        <p class="note">Die Datei lässt sich in Chrome über «Lesezeichen importieren» wieder einlesen.</p>
+      </fieldset>
+      <div class="actions">
+        <button type="button" value="cancel" class="secondary" data-close>Abbrechen</button>
+        <button type="submit" value="ok" class="primary">Speichern</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" hidden role="status">
+    <span id="toast-text"></span>
+    <button type="button" id="toast-undo">Rückgängig</button>
+  </div>
+
+  <script src="newtab.js"></script>
+  <script src="structure.js"></script>
+  <script src="tabsets.js"></script>
+  <script src="pinned.js"></script>
+</body>
+</html>

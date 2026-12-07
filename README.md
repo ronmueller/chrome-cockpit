@@ -1,0 +1,211 @@
+# Cockpit
+
+Chrome-Erweiterung, die die «Neuer Tab»-Seite durch ein persönliches Cockpit ersetzt:
+deine Chrome-Lesezeichen, getrennt nach **Privat** und **Geschäft**, mit Aufräumhilfe,
+Struktur-Assistent und gespeicherten Sets von angepinnten Tabs.
+
+Die Lesezeichen bleiben normale Chrome-Lesezeichen. Jede Änderung im Cockpit geht direkt
+über die Chrome-API in die Lesezeichen und wird von Chrome wie gewohnt über das
+Google-Konto synchronisiert. Es gibt keinen Server und keine externen Dienste.
+
+![Cockpit im Design «Aurora»](docs/screenshot-aurora.png)
+
+## Inhalt
+
+- [Installation](#installation)
+- [Funktionen](#funktionen)
+- [Bedienung](#bedienung)
+- [Daten, Datenschutz und Berechtigungen](#daten-datenschutz-und-berechtigungen)
+- [Projektaufbau](#projektaufbau)
+- [Entwicklung](#entwicklung)
+- [Weitere Dokumentation](#weitere-dokumentation)
+
+## Installation
+
+1. Repository klonen oder als ZIP herunterladen und an einen **festen Ort** legen.
+2. In Chrome `chrome://extensions` öffnen und oben rechts den **Entwicklermodus** einschalten.
+3. **Entpackte Erweiterung laden** wählen und den Ordner [`extension/`](extension/) angeben.
+4. Einen neuen Tab öffnen. Fragt Chrome «Diese Seite behalten?», mit **Behalten** bestätigen.
+5. Optional als Startseite: Chrome-Einstellungen → *Beim Start* → *Neuen Tab öffnen*.
+
+**Aktualisieren:** Den Inhalt von `extension/` ersetzen (z.B. mit `git pull`) und in
+`chrome://extensions` bei «Cockpit» auf den Pfeil zum Neuladen klicken.
+
+> **Wichtig:** Chrome erkennt eine entpackte Erweiterung über ihren **Ordnerpfad**.
+> Wird der Ordner verschoben oder umbenannt, gilt sie als neue Erweiterung: Einstellungen,
+> Spalten-Anordnung, Auf-/Zuklapp-Zustand und Tab-Sets sind dann leer.
+> Die Lesezeichen selbst bleiben immer erhalten.
+
+## Funktionen
+
+### Lesezeichen nach Bereichen
+
+- Zwei Bereiche: **Privat** und **Geschäft**, je ein Lesezeichenordner.
+  Ordner mit diesen Namen werden automatisch gefunden, sonst bietet das Cockpit an, sie
+  in der Lesezeichenleiste anzulegen (oder in den Einstellungen einen bestehenden zu wählen).
+- Jeder Unterordner wird zu einer **Gruppe** (Karte), tiefere Ordner zu **Untergruppen**.
+  Links direkt im Bereichsordner erscheinen in der Gruppe **Allgemein**.
+- Gruppen und Untergruppen lassen sich **zuklappen**; der Zustand bleibt beim nächsten
+  Start erhalten. Untergruppen mit mehr als 12 Links starten zugeklappt.
+- Jede Gruppe hat eine eigene **Farbe** und ein **Themen-Symbol** (🚒, 🏠, 💻, 🛒 …).
+- Spaltenlayout: neue Gruppen kommen in die kürzeste Spalte, die Anordnung bleibt danach
+  stabil (Auf-/Zuklappen verschiebt nichts) und wird gespeichert.
+
+### Bearbeiten
+
+- **Bearbeiten-Modus** (Knopf oder Taste `E`): Namen direkt im Feld ändern,
+  Links per Griff `⋮⋮` ziehen, `✎` für Adresse/Gruppe, `📌` ins Tab-Set, `×` löschen,
+  `⤴` löst eine Gruppe auf (Inhalt eine Ebene höher).
+- **Gruppen verschieben**: jederzeit am Titel ziehen – vor/nach eine andere Gruppe oder
+  ans Ende einer Spalte. Die Reihenfolge wird auch in den Lesezeichen übernommen.
+- **Rückgängig**: jede Änderung über den Hinweis unten oder mit `Ctrl+Z`
+  (auch mehrstufige Aktionen wie Zusammenführen oder Neuordnen als Ganzes).
+
+### Aufräumen
+
+Panel **Aufräumen** (Zahl am Knopf = offene Duplikate und Gruppier-Vorschläge):
+
+| Abschnitt | Was es findet |
+|---|---|
+| Nach Thema ordnen | Startet den Struktur-Assistenten (siehe unten) |
+| Doppelte Einträge | Gleiche Adressen, auch mit/ohne `www`, `https`, Schrägstrich oder Tracking-Anhang (`utm_…`). Unterschiede in der Adresse sind **gelb markiert**; pro Eintrag Ordner, Datum (und mit Verlauf: Besuche). «Diesen behalten» löscht die anderen. |
+| Ähnliche Links | Gleiche Seite (Host + Pfad), aber andere Parameter oder Anker |
+| Gruppen zusammenführen | Gleicher/ähnlicher Gruppenname, gleiche Websites, kleine Gruppen, Gruppen mit nur einem Link. Beide Gruppen werden nebeneinander gezeigt, die Richtung ist wählbar. |
+| Links einer Gruppe zuordnen | Lose Links, deren Website oder Name zu einer Gruppe passt; mehrere Links derselben Website → neue Gruppe |
+| Kürzere Namen | z.B. «Posteingang – Gmail» → «Posteingang», Adressen als Name → Website-Name |
+| Alphabetisch sortieren | Gruppen, deren Links nicht sortiert sind |
+| Leere Gruppen | Ordner ohne Inhalt |
+| Nutzung (optional) | Mit Zugriff auf den Verlauf: Sortierung nach Häufigkeit, Links ohne Besuch in 90 Tagen |
+| Nicht zugeordnet | Lesezeichen ausserhalb von Privat/Geschäft, mit einem Klick einsortieren |
+
+Jeder Vorschlag lässt sich **übernehmen** oder **ignorieren** (wird gemerkt); viele
+Abschnitte haben «Alle übernehmen».
+
+### Struktur-Assistent «Nach Thema ordnen»
+
+Schlägt für einen Bereich eine Ordnung nach Themen vor – z.B. *Feuerwehr & Blaulicht*,
+*Smart Home & Netzwerk*, *Programmierung*, *Webhosting & Domains*, *Finanzen*,
+*Einkaufen*, *Reisen & Mobilität*, *News & Wetter*, *Hobby* …
+
+- Grundlage: Gruppennamen, Linktitel und Websites, abgeglichen mit einer festen
+  Stichwortliste ([`extension/structure.js`](extension/structure.js), `TOPICS`). Läuft lokal, ohne KI-Dienst.
+- Bestehende Gruppen werden zu **Untergruppen** eines Themas. Passt eine Gruppe bereits
+  zum Thema (z.B. «Feuerwehr», «Einkaufen»), wird sie selbst zur Themengruppe.
+- Sammelordner (z.B. ein Ordner «Privat» im Bereich Privat) werden aufgelöst.
+- Links: jede Zuordnung als Auswahlfeld. Rechts: **Vorschau** der obersten Ebene,
+  Namen neuer Themen direkt änderbar. Übernehmen in einem Schritt, vollständig rückgängig machbar.
+
+### Angepinnte Tabs (Tab-Sets)
+
+Knopf **📌 Tabs** oben:
+
+- Pro Bereich ein **Tab-Set**. «Angepinnte Tabs dieses Fensters übernehmen» speichert die
+  aktuell angepinnten Tabs; Adressen lassen sich auch von Hand hinzufügen, umbenennen und
+  mit ↑ ↓ ordnen.
+- **Tabs öffnen** öffnet das Set als angepinnte Tabs in der gespeicherten Reihenfolge.
+  Bereits offene Seiten werden nur angepinnt und einsortiert – keine Doppelten.
+- Optional **automatisch beim Start von Chrome** (Aus / Privat / Geschäft / Beide).
+- Die Sets liegen im Google-Konto – ein **neuer Computer** ist mit einem Klick eingerichtet.
+
+![Panel «Angepinnte Tabs»](docs/screenshot-tabs.png)
+
+### Designs
+
+Einstellungen (⚙) → *Design*:
+
+| Design | Beschreibung |
+|---|---|
+| Aurora | dunkel, langsam bewegter Farbverlauf, Glaskarten mit Leuchtrand in Gruppenfarbe |
+| Bento | hell, Karten in Gruppenfarbe getönt, verspielt |
+| Kacheln | farbige Kopfzeile, helle oder dunkle Karten (folgt System oder Wahl) |
+| Glas | farbiger Verlaufshintergrund, halbtransparente Karten |
+
+![Design «Bento»](docs/screenshot-bento.png)
+
+Zusätzlich: *Links anzeigen als* **Liste** (Standard, kompakt) oder **Kacheln** (grosse Icons).
+Privat und Geschäft haben je eine eigene Akzentfarbe.
+
+### Weitere Einstellungen
+
+Lesezeichenordner pro Bereich, Bereich beim Öffnen (zuletzt gewählt / fest),
+Links im selben oder neuen Tab, **Sicherung**: alle Lesezeichen als HTML exportieren
+(lässt sich in Chrome über «Lesezeichen importieren» wieder einlesen).
+
+## Bedienung
+
+| Taste | Wirkung |
+|---|---|
+| `/` | Suche fokussieren (filtert Links; Enter öffnet den einzigen Treffer, eine Adresse oder sucht bei Google) |
+| `1` / `2` | Bereich Privat / Geschäft |
+| `E` | Bearbeiten-Modus ein/aus |
+| `C` | Alle Gruppen zu-/aufklappen |
+| `Ctrl+Z` | Letzte Änderung rückgängig |
+| `Esc` | Panel schliessen, Suche leeren, Bearbeiten beenden |
+
+Die Suche zeigt auch Treffer im jeweils anderen Bereich an.
+
+## Daten, Datenschutz und Berechtigungen
+
+Alles bleibt in Chrome. Es werden keine Daten an Dritte gesendet.
+
+| Daten | Speicherort | Synchronisiert |
+|---|---|---|
+| Lesezeichen | Chrome-Lesezeichen | ja (Google-Konto, durch Chrome) |
+| Einstellungen (`settings`) | `chrome.storage.sync` | ja |
+| Tab-Sets (`tabsets`) | `chrome.storage.sync` | ja |
+| Auf-/Zuklapp-Zustand (`collapsed`) | `chrome.storage.local` | nein, pro Computer |
+| Spalten-Anordnung (`cols`) | `chrome.storage.local` | nein, pro Computer |
+| Ignorierte Vorschläge (`ignored`) | `chrome.storage.local` | nein |
+
+| Berechtigung | Wofür |
+|---|---|
+| `bookmarks` | Lesezeichen lesen und ändern |
+| `storage` | Einstellungen und Zustand speichern |
+| `favicon` | Website-Icons aus dem Chrome-Cache anzeigen |
+| `tabs` | Tab-Sets: erkennen, welche Seiten schon offen sind, Tabs anpinnen (Chrome zeigt dafür «Browserverlauf lesen» an) |
+| `history` *(optional)* | Nur nach Zustimmung im Aufräumen-Panel: Nutzungsstatistik für Sortiervorschläge |
+
+## Projektaufbau
+
+```
+cockpit/
+├── extension/          # die Chrome-Erweiterung (diesen Ordner in Chrome laden)
+│   ├── manifest.json   # Manifest V3
+│   ├── newtab.html     # Cockpit-Seite (ersetzt «Neuer Tab»)
+│   ├── newtab.css      # Layout und alle Designs
+│   ├── newtab.js       # Kern: Darstellung, Bearbeiten, Rückgängig, Suche, Aufräumen, Einstellungen
+│   ├── structure.js    # Struktur-Assistent, Themen und Stichworte (TOPICS)
+│   ├── tabsets.js      # Tab-Sets: speichern/öffnen (Seite und Hintergrundskript)
+│   ├── pinned.js       # Panel «Angepinnte Tabs»
+│   ├── background.js   # Service Worker: Tab-Sets beim Chrome-Start öffnen
+│   └── icon*.png
+├── docs/
+│   ├── architektur.md  # Aufbau, Datenmodell, Abläufe
+│   └── screenshot-*.png
+├── tests/
+│   └── smoke.js        # automatischer Test mit Playwright
+├── scripts/
+│   └── pack.sh         # erstellt dist/cockpit.zip
+└── CHANGELOG.md
+```
+
+Reines HTML/CSS/JavaScript ohne Build-Schritt und ohne Abhängigkeiten.
+
+## Entwicklung
+
+- Code ändern, dann in `chrome://extensions` bei «Cockpit» neu laden und einen neuen Tab öffnen.
+- Fehler der Seite: Rechtsklick → *Untersuchen* → Konsole. Fehler des Hintergrundskripts:
+  `chrome://extensions` → Cockpit → *Service Worker*.
+- **Test:** `node tests/smoke.js` (benötigt Node.js und Playwright mit Chromium:
+  `npm i -D playwright && npx playwright install chromium`). Der Test lädt die Erweiterung
+  in einem frischen Profil, legt Beispiel-Lesezeichen an und prüft Darstellung,
+  Bearbeiten, Duplikate, Zusammenführen mit Rückgängig, Struktur-Assistent und Tab-Sets.
+- **Paket:** `scripts/pack.sh` erstellt `dist/cockpit.zip`.
+- Neue Themen oder Stichworte für den Struktur-Assistenten: `TOPICS` in
+  [`extension/structure.js`](extension/structure.js) ergänzen (`kw` = Stichworte,
+  `anchor` = Gruppennamen, die selbst zur Themengruppe werden, `icon` = Symbol).
+
+## Weitere Dokumentation
+
+- [docs/architektur.md](docs/architektur.md) – Aufbau, Datenmodell und wichtige Abläufe
+- [CHANGELOG.md](CHANGELOG.md) – Versionen und Änderungen
