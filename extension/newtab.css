@@ -618,3 +618,120 @@ dialog.struct:not([open]) { display: none; }
 .pin-add input:focus { outline: none; border-color: var(--accent); }
 .pin-auto { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-weight: 600; font-size: 13px; }
 .pin-auto select { border: 1px solid var(--line); border-radius: 9px; padding: 6px 8px; background: var(--surface-2); color: var(--text); }
+
+/* =========================================================
+   Professionelle Designs: «Studio» (hell), «Studio dunkel», «Klar»
+   Ruhige Grautöne, feine Linien, Farbpunkte statt Emojis.
+   ========================================================= */
+.design-studio, .design-studio-dark, .design-klar {
+  --privat: #0d9488; --privat-2: #0d9488; --geschaeft: #4f46e5; --geschaeft-2: #4f46e5;
+  font-family: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 13.5px; letter-spacing: -.005em;
+  --radius: 10px; --drop: var(--accent); --ico-base: transparent;
+}
+.design-studio {
+  --bg: #f7f7f8; --surface: #ffffff; --surface-2: #f4f4f5; --text: #18181b; --muted: #71717a; --line: #e4e4e7; --hover: #f4f4f5;
+  --danger: #dc2626; color-scheme: light;
+  --head-text: #18181b; --chip-bg: #fff; --chip-line: #e4e4e7; --chip-text: #52525b; --chip-hover: #f4f4f5;
+  --search-bg: #f4f4f5; --search-line: transparent; --search-text: #18181b; --search-icon: #a1a1aa;
+  --card-bg: #fff; --card-line: #e4e4e7; --card-text: #18181b; --card-muted: #71717a; --card-hover: #f4f4f5; --card-input: #fff;
+  --card-shadow: 0 1px 2px rgb(0 0 0 / .04);
+}
+.design-studio-dark {
+  --bg: #09090b; --surface: #131316; --surface-2: #1a1a1e; --text: #ededef; --muted: #8b8b93; --line: #26262b; --hover: #1c1c21;
+  --danger: #f87171; color-scheme: dark;
+  --privat: #2dd4bf; --privat-2: #2dd4bf; --geschaeft: #818cf8; --geschaeft-2: #818cf8;
+  --head-text: #ededef; --chip-bg: #131316; --chip-line: #26262b; --chip-text: #a1a1aa; --chip-hover: #1c1c21;
+  --search-bg: #1a1a1e; --search-line: #26262b; --search-text: #ededef; --search-icon: #71717a;
+  --card-bg: #111114; --card-line: #232328; --card-text: #ededef; --card-muted: #8b8b93; --card-hover: #1c1c21; --card-input: #1a1a1e;
+  --card-shadow: none;
+}
+.design-klar {
+  --bg: #ffffff; --surface: #ffffff; --surface-2: #f6f6f7; --text: #1d1d1f; --muted: #6e6e73; --line: #e8e8ed; --hover: #f5f5f7;
+  --danger: #d70015; color-scheme: light;
+  --head-text: #1d1d1f; --chip-bg: #f5f5f7; --chip-line: transparent; --chip-text: #6e6e73; --chip-hover: #ebebef;
+  --search-bg: #f5f5f7; --search-line: transparent; --search-text: #1d1d1f; --search-icon: #8e8e93;
+  --card-bg: transparent; --card-line: transparent; --card-text: #1d1d1f; --card-muted: #8e8e93; --card-hover: #f5f5f7; --card-input: #fff;
+  --card-shadow: none;
+}
+:is(.design-studio, .design-studio-dark, .design-klar) { background: var(--bg); color: var(--text); }
+:is(.design-studio, .design-studio-dark, .design-klar)::before, :is(.design-studio, .design-studio-dark, .design-klar) .card::before,
+:is(.design-studio, .design-studio-dark, .design-klar) .card::after { display: none !important; }
+
+/* Kopfzeile */
+:is(.design-studio, .design-studio-dark, .design-klar) .top {
+  background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: none; backdrop-filter: none; padding: 10px 24px;
+}
+.design-klar .top { border-bottom-color: transparent; padding-top: 16px; }
+:is(.design-studio, .design-studio-dark, .design-klar) .areas { border-radius: 9px; padding: 3px; background: var(--surface-2); border-color: transparent; box-shadow: none; }
+:is(.design-studio, .design-studio-dark, .design-klar) .areas button { padding: 5px 14px; border-radius: 7px; font-weight: 500; color: var(--muted); display: inline-flex; align-items: center; gap: 7px; }
+:is(.design-studio, .design-studio-dark, .design-klar) .areas button::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .35; }
+:is(.design-studio, .design-studio-dark, .design-klar) .areas button[data-area="privat"]::before { background: var(--privat); opacity: 1; }
+:is(.design-studio, .design-studio-dark, .design-klar) .areas button[data-area="geschaeft"]::before { background: var(--geschaeft); opacity: 1; }
+:is(.design-studio, .design-studio-dark, .design-klar) .areas button[aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 0 0 1px var(--line); }
+.design-studio-dark .areas button[aria-selected="true"] { background: #26262b; box-shadow: none; }
+:is(.design-studio, .design-studio-dark, .design-klar) .tool {
+  border-radius: 8px; padding: 6px 11px; font-weight: 500; box-shadow: none; backdrop-filter: none; background: transparent; border-color: var(--line); color: var(--text);
+}
+:is(.design-studio, .design-studio-dark, .design-klar) .tool:hover { background: var(--hover); }
+:is(.design-studio, .design-studio-dark, .design-klar) .tool[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+:is(.design-studio, .design-studio-dark, .design-klar) .badge { background: var(--surface-2); color: var(--muted); font-weight: 600; box-shadow: inset 0 0 0 1px var(--line); }
+:is(.design-studio, .design-studio-dark, .design-klar) #btn-tidy .badge { background: var(--accent); color: #fff; box-shadow: none; }
+:is(.design-studio, .design-studio-dark, .design-klar) .top .search input { border-radius: 8px; padding: 8px 40px; box-shadow: none; }
+:is(.design-studio, .design-studio-dark, .design-klar) .top .search input:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); border-color: var(--accent); background: var(--surface); }
+:is(.design-studio, .design-studio-dark, .design-klar) .top .time { font-size: 15px; font-weight: 600; letter-spacing: 0; background: none; color: var(--text); -webkit-background-clip: border-box; background-clip: border-box; }
+:is(.design-studio, .design-studio-dark, .design-klar) .top .clock-sub { font-size: 11.5px; color: var(--muted); opacity: 1; }
+
+/* Karten */
+:is(.design-studio, .design-studio-dark) .card {
+  border: 1px solid var(--card-line); border-top: 1px solid var(--card-line); border-radius: 10px; padding: 0 0 6px; backdrop-filter: none; overflow: hidden;
+}
+:is(.design-studio, .design-studio-dark) .card:hover { transform: none; box-shadow: var(--card-shadow); border-color: color-mix(in srgb, var(--card-text) 18%, var(--card-line)); }
+:is(.design-studio, .design-studio-dark) .card-head { padding: 9px 12px 8px; border-bottom: 1px solid var(--card-line); margin-bottom: 4px; min-height: 0; }
+:is(.design-studio, .design-studio-dark) .card.collapsed .card-head { border-bottom-color: transparent; margin-bottom: -6px; }
+:is(.design-studio, .design-studio-dark) .card .links, :is(.design-studio, .design-studio-dark) .add-link { margin-left: 6px; margin-right: 6px; width: auto; }
+:is(.design-studio, .design-studio-dark, .design-klar) .card-head h2 { font-size: 13px; font-weight: 600; letter-spacing: -.005em; text-transform: none; color: var(--card-text); }
+:is(.design-studio, .design-studio-dark, .design-klar) .card-head .count { font-size: 12px; font-weight: 500; color: var(--card-muted); background: none; padding: 0; font-variant-numeric: tabular-nums; }
+:is(.design-studio, .design-studio-dark, .design-klar) .gicon { width: 8px; height: 8px; border-radius: 50%; font-size: 0; background: var(--g); box-shadow: none; flex: none; }
+:is(.design-studio, .design-studio-dark, .design-klar) .card.loose .gicon { background: var(--muted); }
+
+/* «Klar»: ohne Kartenrahmen, Überschrift mit Linie */
+.design-klar .board { padding-top: 10px; }
+.design-klar .card { border: 0; padding: 0; border-radius: 0; backdrop-filter: none; }
+.design-klar .card-head { padding: 10px 6px 6px; border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+.design-klar .card-head h2 { font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.design-klar .card.collapsed .card-head { margin-bottom: 0; }
+
+/* Links */
+:is(.design-studio, .design-studio-dark, .design-klar) .link > a, :is(.design-studio, .design-studio-dark, .design-klar) .link > .linkbox { padding: 5px 8px; gap: 10px; border-radius: 6px; }
+:is(.design-studio, .design-studio-dark, .design-klar) .link > a:hover { background: var(--card-hover); transform: none; }
+:is(.design-studio, .design-studio-dark, .design-klar) .link .title { font-size: 13.5px; font-weight: 400; color: var(--card-text); }
+:is(.design-studio, .design-studio-dark, .design-klar) .ico { width: 16px; height: 16px; border-radius: 3px; background: none !important; box-shadow: none !important; }
+:is(.design-studio, .design-studio-dark, .design-klar) .ico img { width: 16px; height: 16px; }
+.design-studio-dark .ico img { filter: saturate(.9); }
+:is(.design-studio, .design-studio-dark, .design-klar) .sub > .sub-title { color: var(--card-muted); font-weight: 500; font-size: 12.5px; }
+:is(.design-studio, .design-studio-dark, .design-klar) .links .links { border-left: 1px solid var(--card-line); margin-left: 15px; padding-left: 4px; }
+:is(.design-studio, .design-studio-dark, .design-klar) .layout-tiles .ico, :is(.design-studio, .design-studio-dark, .design-klar).layout-tiles .ico { width: 36px; height: 36px; border-radius: 9px; background: var(--surface-2) !important; }
+:is(.design-studio, .design-studio-dark, .design-klar).layout-tiles .ico img { width: 20px; height: 20px; }
+
+/* Panels und Dialoge */
+:is(.design-studio, .design-studio-dark, .design-klar) .drawer { border-radius: 0; box-shadow: -8px 0 30px rgb(0 0 0 / .12); }
+:is(.design-studio, .design-studio-dark, .design-klar) dialog { border-radius: 12px; }
+:is(.design-studio, .design-studio-dark, .design-klar) .primary { border-radius: 8px; background: var(--text); border-color: var(--text); color: var(--bg); font-weight: 500; }
+:is(.design-studio, .design-studio-dark, .design-klar) .secondary { border-radius: 8px; font-weight: 500; }
+:is(.design-studio, .design-studio-dark, .design-klar) .tip { border-radius: 8px; }
+:is(.design-studio, .design-studio-dark, .design-klar) .toast { border-radius: 10px; background: var(--text); color: var(--bg); }
+:is(.design-studio, .design-studio-dark, .design-klar) .toast button { color: var(--bg); }
+/* Bearbeiten: Knöpfe einfarbig und erst beim Überfahren der Zeile */
+:is(.design-studio, .design-studio-dark, .design-klar) .mini { filter: grayscale(1); }
+:is(.design-studio, .design-studio-dark, .design-klar).editing .link .mini,
+:is(.design-studio, .design-studio-dark, .design-klar).editing .sub-title .mini,
+:is(.design-studio, .design-studio-dark, .design-klar).editing .card-head .mini { opacity: 0; transition: opacity .12s; }
+:is(.design-studio, .design-studio-dark, .design-klar).editing .link:hover .mini,
+:is(.design-studio, .design-studio-dark, .design-klar).editing .sub-title:hover .mini,
+:is(.design-studio, .design-studio-dark, .design-klar).editing .card-head:hover .mini,
+:is(.design-studio, .design-studio-dark, .design-klar).editing .mini:focus-visible { opacity: 1; }
+:is(.design-studio, .design-studio-dark, .design-klar).editing .handle { opacity: .45; }
+:is(.design-studio, .design-studio-dark, .design-klar).editing .link:hover .handle { opacity: 1; }
+:is(.design-studio, .design-studio-dark, .design-klar) .add-link { border-radius: 6px; border-style: dashed; font-size: 12.5px; }
+:is(.design-studio, .design-studio-dark, .design-klar) .add-group { border-radius: 10px; border-width: 1px; }

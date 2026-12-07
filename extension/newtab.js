@@ -76,7 +76,7 @@ function applyTheme() {
   const r = document.documentElement;
   r.classList.toggle('theme-dark', settings.theme === 'dark');
   r.classList.toggle('theme-light', settings.theme === 'light');
-  const designs = ['kacheln', 'glas', 'aurora', 'bento'];
+  const designs = ['studio', 'studio-dark', 'klar', 'kacheln', 'glas', 'aurora', 'bento'];
   const d = designs.includes(settings.design) ? settings.design : 'kacheln';
   for (const x of designs) document.body.classList.toggle('design-' + x, x === d);
 }
