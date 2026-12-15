@@ -8,7 +8,7 @@ Die Lesezeichen bleiben normale Chrome-Lesezeichen. Jede Änderung im Cockpit ge
 über die Chrome-API in die Lesezeichen und wird von Chrome wie gewohnt über das
 Google-Konto synchronisiert. Es gibt keinen Server und keine externen Dienste.
 
-![Cockpit im Design «Studio»](docs/screenshot-studio.png)
+![Cockpit 5.0 im Design «Professional – hell»](docs/screenshot-studio.png)
 
 ## Inhalt
 
@@ -19,6 +19,7 @@ Google-Konto synchronisiert. Es gibt keinen Server und keine externen Dienste.
 - [Projektaufbau](#projektaufbau)
 - [Entwicklung](#entwicklung)
 - [Weitere Dokumentation](#weitere-dokumentation)
+- [Lizenz](#lizenz)
 
 ## Installation
 
@@ -37,6 +38,24 @@ Google-Konto synchronisiert. Es gibt keinen Server und keine externen Dienste.
 > Die Lesezeichen selbst bleiben immer erhalten.
 
 ## Funktionen
+
+### Arbeitsbereich
+
+- **Seitenleiste** mit den Bereichen Privat/Geschäft und der Verwaltung
+  (Tab-Sets, Gruppen ein-/ausklappen, Bearbeiten, Aufräumen, Einstellungen).
+- **Kopf des Bereichs** mit Anzahl Lesezeichen und Gruppen sowie der Kachel
+  **Cockpit Health**: Anzahl Analysehinweise (Duplikate, Vorschläge …) – ein Klick
+  öffnet das Aufräumen. Kein Sicherheitsrating.
+- **Favoriten:** Stern ☆ neben einem Lesezeichen (erscheint beim Überfahren) setzt es
+  oben in die Favoriten. Favoriten gelten je Bereich und werden synchronisiert.
+- **Zuletzt verwendet:** nach optionaler Freigabe des Chrome-Verlaufs die zuletzt
+  besuchten Lesezeichen des Bereichs (Auswertung lokal).
+- **Befehlspalette** (Knopf «Befehle» oder `Ctrl+K`): Lesezeichen beider Bereiche und
+  Befehle suchen; Pfeiltasten und Enter wählen, `Esc` schliesst.
+- Umschalter für **Hell/Dunkel** (◐ oben rechts), **Kompakt/Standard** und
+  **Liste/Kacheln** (über den Lesezeichen).
+
+![Befehlspalette](docs/screenshot-befehle.png)
 
 ### Lesezeichen nach Bereichen
 
@@ -113,21 +132,18 @@ Knopf **📌 Tabs** oben:
 
 ### Designs
 
-Einstellungen (⚙) → *Design*:
+Einstellungen (⚙) → *Design*, Hell/Dunkel auch direkt über ◐ in der Kopfzeile:
 
 | Design | Beschreibung |
 |---|---|
-| **Studio** (Standard) | hell, Karten mit feinem Rahmen, dezenter Farbverlauf im Hintergrund |
-| Studio dunkel | dasselbe in Dunkel |
-| Klar | ohne Kartenrahmen, nur Überschriften mit Linie, sehr ruhig |
+| **Professional – hell** (Standard) | ruhige Grautöne, Karten mit feinem Rahmen |
+| Professional – dunkel | dasselbe in Dunkel |
+| Swiss Minimal – hell | ohne Kartenrahmen, nur Überschriften mit Linie |
 
-Jede Gruppe hat einen Farbpunkt; der Hintergrund ist je Bereich eingefärbt
-(Privat türkis/grün, Geschäft blau/violett). Im Bearbeiten-Modus erscheinen die Knöpfe
-einer Zeile erst beim Überfahren mit der Maus.
+Jede Gruppe hat einen Farbpunkt. Im Bearbeiten-Modus erscheinen die Knöpfe einer
+Zeile erst beim Überfahren mit der Maus.
 
-![Design «Studio dunkel»](docs/screenshot-studio-dunkel.png)
-
-Zusätzlich: *Links anzeigen als* **Liste** (Standard, kompakt) oder **Kacheln** (grosse Icons).
+![Design «Professional – dunkel», kompakt](docs/screenshot-studio-dunkel.png)
 
 ### Weitere Einstellungen
 
@@ -143,6 +159,7 @@ Links im selben oder neuen Tab, **Sicherung**: alle Lesezeichen als HTML exporti
 | `1` / `2` | Bereich Privat / Geschäft |
 | `E` | Bearbeiten-Modus ein/aus |
 | `C` | Alle Gruppen zu-/aufklappen |
+| `Ctrl+K` | Befehlspalette (sofern Chrome die Tastenkombination an die Seite weitergibt) |
 | `Ctrl+Z` | Letzte Änderung rückgängig |
 | `Esc` | Panel schliessen, Suche leeren, Bearbeiten beenden |
 
@@ -155,7 +172,7 @@ Alles bleibt in Chrome. Es werden keine Daten an Dritte gesendet.
 | Daten | Speicherort | Synchronisiert |
 |---|---|---|
 | Lesezeichen | Chrome-Lesezeichen | ja (Google-Konto, durch Chrome) |
-| Einstellungen (`settings`) | `chrome.storage.sync` | ja |
+| Einstellungen (`settings`, inkl. Favoriten) | `chrome.storage.sync` | ja |
 | Tab-Sets (`tabsets`) | `chrome.storage.sync` | ja |
 | Auf-/Zuklapp-Zustand (`collapsed`) | `chrome.storage.local` | nein, pro Computer |
 | Spalten-Anordnung (`cols`) | `chrome.storage.local` | nein, pro Computer |
@@ -182,6 +199,7 @@ cockpit/
 │   ├── content.js      # Inhaltsprofile: ähnliche Gruppen, Links am falschen Ort
 │   ├── tabsets.js      # Tab-Sets: speichern/öffnen (Seite und Hintergrundskript)
 │   ├── pinned.js       # Panel «Angepinnte Tabs»
+│   ├── professional.js # Arbeitsbereich: Favoriten, Zuletzt verwendet, Health, Befehlspalette, Umschalter
 │   ├── background.js   # Service Worker: Tab-Sets beim Chrome-Start öffnen
 │   └── icon*.png
 ├── docs/

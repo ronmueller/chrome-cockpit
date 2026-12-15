@@ -9,6 +9,7 @@ in dieser Reihenfolge als klassische Skripte (gemeinsamer globaler Gültigkeitsb
 3. `content.js` – Inhaltsprofile für das Aufräumen (nutzt `topicScores` aus `structure.js`)
 4. `tabsets.js` – Tab-Set-Logik ohne DOM (auch vom Hintergrundskript genutzt)
 5. `pinned.js` – Panel «Angepinnte Tabs»
+6. `professional.js` – Arbeitsbereich (Kopf, Favoriten, Zuletzt verwendet, Health, Befehlspalette, Umschalter)
 
 `background.js` ist der Service Worker; er lädt `tabsets.js` per `importScripts`.
 
@@ -38,7 +39,7 @@ synchronisierte Leiste: `folderType === 'bookmarks-bar' && syncing`).
 
 | Schlüssel | Bereich | Inhalt |
 |---|---|---|
-| `settings` | sync | `folders{privat,geschaeft}`, `area`, `startArea`, `newTab`, `design`, `layout`, `autoOpenTabs`, `v` (Migrationsstand) |
+| `settings` | sync | `folders{privat,geschaeft}`, `area`, `startArea`, `newTab`, `design`, `layout`, `density` (`compact`/`standard`), `favorites{privat,geschaeft}` (Lesezeichen-IDs), `autoOpenTabs`, `v` (Migrationsstand) |
 | `tabsets` | sync | `{ privat: [{url,title}], geschaeft: [...] }` |
 | `collapsed` | local | `{ ordnerId: true/false }` – fehlt ein Eintrag: Gruppen offen, Untergruppen zugeklappt |
 | `cols` | local | `{ 'bereich:spaltenzahl': { ordnerId: spaltenIndex } }` |
@@ -135,6 +136,14 @@ Ein Tab wird nur einmal zugeordnet (`claimed`). Das Hintergrundskript wartet bei
 Chrome-Start 2.5 s, damit die Sitzungswiederherstellung zuerst läuft, und öffnet dann je
 nach `settings.autoOpenTabs` die Sets.
 
+### Arbeitsbereich (`professional.js`)
+
+`render()` ruft `renderProfessional()` auf: Titel und Zusammenfassung des Bereichs,
+Favoriten (`settings.favorites[bereich]`, Lesezeichen-IDs) und «Zuletzt verwendet»
+(aus `usage`, nur mit Verlaufsfreigabe). `renderHealth()` zählt alle Einträge von
+`tidyCache` (Duplikate, ähnliche Links, Zusammenführen, Vorschläge, nicht zugeordnet).
+Die Befehlspalette sucht in festen Befehlen und allen Lesezeichen beider Bereiche.
+
 ## CSS
 
 `newtab.css` ist in Schichten aufgebaut, spätere Blöcke überschreiben frühere:
@@ -146,6 +155,7 @@ nach `settings.autoOpenTabs` die Sets.
 5. Designs `.design-studio` (Standard), `.design-studio-dark`, `.design-klar`
    inkl. Farbverlauf je Bereich (`--tint-1…3`)
 6. Struktur-Assistent, Tab-Sets
+7. Cockpit 5: Seitenleiste, Arbeitsbereich, Favoriten, Befehlspalette, Dichte (`.density-compact`)
 
 Jedes Design setzt dieselben Variablen (`--head-text`, `--chip-*`, `--search-*`,
 `--card-*`, `--ico-base`, `--drop`, `--surface`, `--text`, …). Ein neues Design braucht

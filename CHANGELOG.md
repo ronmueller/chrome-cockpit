@@ -1,5 +1,15 @@
 # Changelog
 
+## 5.0.0
+- Neuer Arbeitsbereich: Seitenleiste mit Bereichen und Verwaltung, Bereichskopf mit
+  Übersicht und Kachel «Cockpit Health» (Anzahl Analysehinweise).
+- Favoriten mit Stern, je Bereich, synchronisiert (`settings.favorites`).
+- «Zuletzt verwendet» nach optionaler Freigabe des Chrome-Verlaufs.
+- Befehlspalette (Knopf «Befehle» / `Ctrl+K`) für Lesezeichen und Befehle.
+- Umschalter Hell/Dunkel, Kompakt/Standard, Liste/Kacheln.
+- Designs umbenannt: «Professional – hell/dunkel», «Swiss Minimal – hell».
+- Neue Icons. Keine zusätzlichen Berechtigungen oder externen Bibliotheken.
+
 ## 4.2.0
 - Aufräumen nach Inhalt: Gruppen mit ähnlichem Inhalt (Themen, Begriffe, Websites)
   werden zum Zusammenführen vorgeschlagen, auch bei verschiedenen Namen – mit Begründung.

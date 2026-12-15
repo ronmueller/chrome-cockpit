@@ -7,11 +7,7 @@
   <link rel="stylesheet" href="newtab.css">
 </head>
 <body data-area="privat" class="design-studio">
-  <header class="top">
-    <nav class="areas" role="tablist" aria-label="Bereich">
-      <button type="button" role="tab" data-area="privat">Privat</button>
-      <button type="button" role="tab" data-area="geschaeft">Geschäft</button>
-    </nav>
+  <header class="top"><div class="brand"><img src="icon48.png" alt="">cockpit</div>
     <form id="search-form" class="search" autocomplete="off">
       <svg class="search-ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <input id="search" type="search" placeholder="Links filtern oder im Web suchen …" aria-label="Links filtern oder im Web suchen">
@@ -21,7 +17,13 @@
       <div id="time" class="time"></div>
       <div class="clock-sub"><span id="greet" class="greet"></span> · <span id="date" class="date"></span></div>
     </div>
-    <div class="tools">
+<button id="command-open" class="tool" type="button">Befehle <kbd>Ctrl K</kbd></button><button id="theme-toggle" class="tool" type="button" aria-label="Hell/Dunkel">◐</button>
+  </header>
+  <aside class="workspace-nav"><div class="nav-caption">WORKSPACE</div>    <nav class="areas" role="tablist" aria-label="Bereich">
+      <button type="button" role="tab" data-area="privat">Privat</button>
+      <button type="button" role="tab" data-area="geschaeft">Geschäft</button>
+    </nav>
+<div class="nav-caption">VERWALTUNG</div>    <div class="tools">
       <button type="button" id="btn-pins" class="tool" title="Angepinnte Tabs öffnen und verwalten">
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="display:block"><path d="M9 3h6l-1 6 4 3v2h-5v7l-1 1-1-1v-7H6v-2l4-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
         Tabs <span id="pin-count" class="badge" hidden></span>
@@ -38,13 +40,13 @@
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="display:block"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.4-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.7a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.4L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.4 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.7h4l.4-2.7a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>
       </button>
     </div>
-  </header>
+<div class="nav-foot">COCKPIT / 5.0</div></aside><div class="workspace-main"><section class="workspace-heading"><div><div class="eyebrow">DEIN WORKSPACE</div><h1 id="workspace-title">Privat</h1><p id="workspace-summary"></p></div><button id="health-open" class="health-button" type="button"><span>COCKPIT HEALTH</span><strong id="health-count">–</strong><small>Analyse öffnen ›</small></button></section><section id="quick-access"></section><div class="board-heading"><h2>Lesezeichen</h2><button id="density-toggle" class="tool" type="button">Kompakt</button><button id="layout-toggle" class="tool" type="button">Kacheln</button></div>
   <p id="search-hint" class="search-hint" hidden></p>
 
   <!-- Platz für spätere Widgets (Wetter, Kalender, Notizen …) -->
   <section id="widgets" class="widgets" hidden></section>
 
-  <main id="board" class="board" aria-live="polite"></main>
+  <main id="board" class="board" aria-live="polite"></main></div>
 
   <aside id="tidy" class="drawer" hidden aria-label="Aufräumen">
     <header class="drawer-head">
@@ -101,9 +103,9 @@
         </label>
         <label>Design
           <select name="design">
-            <option value="studio">Studio – hell (Standard)</option>
-            <option value="studio-dark">Studio dunkel</option>
-            <option value="klar">Klar – ohne Rahmen, sehr ruhig</option>
+            <option value="studio">Professional – hell</option>
+            <option value="studio-dark">Professional – dunkel</option>
+            <option value="klar">Swiss Minimal – hell</option>
           </select>
         </label>
         <label>Links anzeigen als
@@ -130,10 +132,12 @@
     <button type="button" id="toast-undo">Rückgängig</button>
   </div>
 
+  <dialog id="command-dialog"><div class="command-head"><input id="command-input" placeholder="Lesezeichen oder Befehl suchen …" aria-label="Befehl suchen"><button id="command-close" class="secondary" type="button">Esc</button></div><div id="command-results"></div></dialog>
   <script src="newtab.js"></script>
   <script src="structure.js"></script>
   <script src="content.js"></script>
   <script src="tabsets.js"></script>
   <script src="pinned.js"></script>
+<script src="professional.js"></script>
 </body>
 </html>

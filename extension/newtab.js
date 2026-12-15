@@ -397,6 +397,7 @@ function render() {
   updateCollapseButton();
   if (typeof updatePinBadge === 'function') updatePinBadge();
   updateTidy();
+  if (typeof renderProfessional === 'function') renderProfessional();
 }
 
 function renderSetup(key) {
@@ -506,6 +507,7 @@ function renderLink(n) {
       h('img', { src: favicon(n.url), alt: '', loading: 'lazy' })),
     editMode ? renameInput(n) : h('span', { class: 'title' }, n.title || hostOf(n.url) || n.url));
   li.append(a,
+    h('button', { type: 'button', class: 'mini favorite-toggle', title: 'Favorit umschalten', 'aria-label': 'Favorit umschalten', 'aria-pressed': String(typeof isFavorite === 'function' && isFavorite(n)), onclick: () => toggleFavorite(n) }, typeof isFavorite === 'function' && isFavorite(n) ? '★' : '☆'),
     h('button', { type: 'button', class: 'mini', title: 'Zu den angepinnten Tabs hinzufügen', onclick: () => addLinkToPins(n) }, '📌'),
     h('button', { type: 'button', class: 'mini', title: 'Adresse / Gruppe ändern', onclick: () => openLinkDialog(n.id) }, '✎'),
     h('button', { type: 'button', class: 'mini del', title: 'Löschen', onclick: () => deleteNode(n.id) }, '×'));
@@ -1212,6 +1214,7 @@ function updateTidy() {
   badge.textContent = relevant > 999 ? '999+' : relevant;
   badge.hidden = !relevant;
   if (!$('#tidy').hidden) renderTidy();
+  if (typeof renderHealth === 'function') renderHealth();
 }
 
 function renderTidy() {
@@ -1335,6 +1338,7 @@ async function enableUsage() {
   if (!ok) return;
   await loadUsage();
   updateTidy();
+  if (typeof renderProfessional === 'function') renderProfessional();
 }
 
 function openTidy() {
@@ -1437,6 +1441,7 @@ function bindUi() {
     const typing = e.target.closest('input, textarea, select, [contenteditable]') || $('dialog[open]');
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !typing) { e.preventDefault(); undoLast(); return; }
     if (e.key === 'Escape') {
+      if ($('#command-dialog')?.open) return;
       if (!$('#tidy').hidden) { $('#tidy').hidden = true; return; }
       if ($('#pins') && !$('#pins').hidden) { $('#pins').hidden = true; return; }
       if (e.target === $('#search')) { $('#search').value = ''; applyFilter(); $('#search').blur(); return; }
