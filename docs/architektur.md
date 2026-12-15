@@ -118,7 +118,8 @@ löschen) vollständig.
    gleich wie der Bereich, ≥ 2 Unterordner) werden aufgeklappt.
 2. `topicScores()`: Stichworttreffer im Namen (×3), in Linktiteln (×1) und Adressen
    (×1.5); bei Gruppen normalisiert mit √(Anzahl Links). Kurze Stichworte (≤ 3 Zeichen)
-   zählen nur als ganzes Wort.
+   zählen nur als ganzes Wort; Adressen werden dafür auch an Punkten getrennt
+   («store.dji.com» → store, dji, com). Allgemeine Stichworte (`GENERIC_KW`) zählen halb.
 3. Anker: eine Gruppe, deren Name in `anchor` des Themas steht, wird zur Themengruppe.
 4. Themen mit nur einem Mitglied und ohne Anker werden nicht angelegt.
 5. `applyStructure()` legt Themenordner an, verschiebt, löscht leere Sammelordner und
@@ -140,8 +141,9 @@ nach `settings.autoOpenTabs` die Sets.
 
 `render()` ruft `renderProfessional()` auf: Titel und Zusammenfassung des Bereichs,
 Favoriten (`settings.favorites[bereich]`, Lesezeichen-IDs) und «Zuletzt verwendet»
-(aus `usage`, nur mit Verlaufsfreigabe). `renderHealth()` zählt alle Einträge von
-`tidyCache` (Duplikate, ähnliche Links, Zusammenführen, Vorschläge, nicht zugeordnet).
+(aus `usage`, nur mit Verlaufsfreigabe). `renderHealth()` nutzt `tidyCounts()` aus
+`newtab.js` – dieselbe Zählung wie der Knopf «Aufräumen» (relevant: Duplikate, ähnliche
+Links, Zusammenführen, Zuordnen; optional im Tooltip).
 Die Befehlspalette sucht in festen Befehlen und allen Lesezeichen beider Bereiche.
 
 ## CSS

@@ -15,10 +15,11 @@ function quickLink(n) {
   return h('div',{class:'quick-link'},h('a',{href:n.url,target:settings.newTab?'_blank':null,rel:'noopener',title:n.url},h('img',{src:favicon(n.url),alt:''}),h('span',{},n.title||hostOf(n.url))),h('button',{type:'button',class:'quick-star',title:'Favorit umschalten','aria-label':'Favorit umschalten','aria-pressed':String(isFavorite(n)),onclick:()=>toggleFavorite(n)},isFavorite(n)?'★':'☆'));
 }
 function renderHealth() {
-  const t=tidyCache;
-  const total=t.dupes.length+t.similar.length+t.merges.length+t.tips.length+t.unassigned.length;
-  $('#health-count').textContent=total ? `${total} Hinweise` : 'Keine Hinweise';
-  $('#health-open').title='Analyse aller Bereiche: '+total+' Hinweise';
+  // gleiche Zählung wie der Knopf «Aufräumen»
+  const { relevant, optional } = tidyCounts();
+  $('#health-count').textContent = relevant ? `${relevant} ${relevant === 1 ? 'Hinweis' : 'Hinweise'}` : 'Alles in Ordnung';
+  $('#health-open').title = `${relevant} Hinweise (Duplikate, Zusammenführen, Zuordnen)`
+    + (optional ? ` · ${optional} optionale Vorschläge (Namen, Sortierung, Nicht zugeordnet …)` : '');
 }
 function renderProfessional() {
   const links=areaLinks(), root=byId.get(settings.folders[settings.area]);

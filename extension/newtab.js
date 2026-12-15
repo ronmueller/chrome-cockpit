@@ -1200,6 +1200,18 @@ function groupPreview(F) {
 
 let tidyCache = { dupes: [], similar: [], merges: [], tips: [], unassigned: [] };
 
+/**
+ * Zählung für den Knopf «Aufräumen» und die Kachel «Cockpit Health» (beide gleich):
+ * relevant = Duplikate, ähnliche Links, Zusammenführen, Links zuordnen;
+ * optional = Namen kürzen, sortieren, leere Gruppen, Nutzung, nicht zugeordnet.
+ */
+function tidyCounts() {
+  const t = tidyCache;
+  const relevant = t.dupes.length + t.similar.length + t.merges.length + t.tips.filter((x) => x.cat === 'move').length;
+  const optional = t.tips.filter((x) => x.cat !== 'move').length + t.unassigned.length;
+  return { relevant, optional };
+}
+
 function updateTidy() {
   const { dupes, similar } = findDuplicates();
   const tips = computeTips();
@@ -1209,7 +1221,7 @@ function updateTidy() {
     for (const t of computeContentMoves()) if (!known.has(t.key) && !movedLinks.has(t.key.split(':')[1])) tips.push(t);
   }
   tidyCache = { dupes, similar, merges: computeMerges(), tips, unassigned: findUnassigned() };
-  const relevant = dupes.length + similar.length + tidyCache.merges.length + tidyCache.tips.filter((t) => t.cat === 'move').length;
+  const { relevant } = tidyCounts();
   const badge = $('#tidy-count');
   badge.textContent = relevant > 999 ? '999+' : relevant;
   badge.hidden = !relevant;

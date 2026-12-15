@@ -44,15 +44,16 @@ Google-Konto synchronisiert. Es gibt keinen Server und keine externen Dienste.
 - **Seitenleiste** mit den Bereichen Privat/Geschäft und der Verwaltung
   (Tab-Sets, Gruppen ein-/ausklappen, Bearbeiten, Aufräumen, Einstellungen).
 - **Kopf des Bereichs** mit Anzahl Lesezeichen und Gruppen sowie der Kachel
-  **Cockpit Health**: Anzahl Analysehinweise (Duplikate, Vorschläge …) – ein Klick
-  öffnet das Aufräumen. Kein Sicherheitsrating.
+  **Cockpit Health**: Anzahl Hinweise aus dem Aufräumen (Duplikate, ähnliche Links,
+  Zusammenführen, Zuordnen) – dieselbe Zahl wie am Knopf «Aufräumen». Optionale
+  Vorschläge (Namen, Sortierung …) stehen im Tooltip. Ein Klick öffnet das Aufräumen.
 - **Favoriten:** Stern ☆ neben einem Lesezeichen (erscheint beim Überfahren) setzt es
   oben in die Favoriten. Favoriten gelten je Bereich und werden synchronisiert.
 - **Zuletzt verwendet:** nach optionaler Freigabe des Chrome-Verlaufs die zuletzt
   besuchten Lesezeichen des Bereichs (Auswertung lokal).
 - **Befehlspalette** (Knopf «Befehle» oder `Ctrl+K`): Lesezeichen beider Bereiche und
   Befehle suchen; Pfeiltasten und Enter wählen, `Esc` schliesst.
-- Umschalter für **Hell/Dunkel** (◐ oben rechts), **Kompakt/Standard** und
+- Umschalter für **Hell/Dunkel** (Mond/Sonne oben rechts), **Kompakt/Standard** und
   **Liste/Kacheln** (über den Lesezeichen).
 
 ![Befehlspalette](docs/screenshot-befehle.png)
@@ -110,6 +111,8 @@ Schlägt für einen Bereich eine Ordnung nach Themen vor – z.B. *Feuerwehr & B
 
 - Grundlage: Gruppennamen, Linktitel und Websites, abgeglichen mit einer festen
   Stichwortliste ([`extension/structure.js`](extension/structure.js), `TOPICS`). Läuft lokal, ohne KI-Dienst.
+  Allgemeine Wörter wie «store», «shop» oder «tools» zählen nur halb (`GENERIC_KW`),
+  damit z.B. «DJI Store» zu Drohnen gehört und nicht zu Einkaufen.
 - Bestehende Gruppen werden zu **Untergruppen** eines Themas. Passt eine Gruppe bereits
   zum Thema (z.B. «Feuerwehr», «Einkaufen»), wird sie selbst zur Themengruppe.
 - Sammelordner (z.B. ein Ordner «Privat» im Bereich Privat) werden aufgelöst.
@@ -132,7 +135,7 @@ Knopf **📌 Tabs** oben:
 
 ### Designs
 
-Einstellungen (⚙) → *Design*, Hell/Dunkel auch direkt über ◐ in der Kopfzeile:
+Einstellungen (⚙) → *Design*, Hell/Dunkel auch direkt über Mond/Sonne in der Kopfzeile:
 
 | Design | Beschreibung |
 |---|---|

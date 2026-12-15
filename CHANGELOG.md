@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.0.1
+- «Cockpit Health» und der Knopf «Aufräumen» zeigen dieselbe Zahl (`tidyCounts`);
+  optionale Vorschläge stehen im Tooltip.
+- Themen-Erkennung: Adressen werden auch an Punkten getrennt, allgemeine Wörter
+  («store», «shop», «tools» …) zählen halb. Behebt u.a. den falschen Vorschlag,
+  «Drohnen» (DJI Store) mit «Einkaufen» zusammenzuführen.
+- Hell/Dunkel-Knopf mit deutlichem Mond-/Sonnen-Symbol statt «◐».
+
 ## 5.0.0
 - Neuer Arbeitsbereich: Seitenleiste mit Bereichen und Verwaltung, Bereichskopf mit
   Übersicht und Kachel «Cockpit Health» (Anzahl Analysehinweise).

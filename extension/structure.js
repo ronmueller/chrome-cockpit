@@ -24,7 +24,13 @@ const TOPICS = [
 ];
 const GENERIC = ['privat', 'private', 'geschäft', 'geschaeft', 'business', 'allgemein', 'diverses', 'divers', 'sonstiges', 'sonstige', 'links', 'lesezeichen', 'bookmarks', 'neuer ordner', 'new folder', 'misc', 'other', 'andere', 'weitere', 'import', 'imported'];
 
-const wordsOf = (s) => (s || '').toLowerCase().split(/[^a-z0-9äöüéèàç.+-]+/).filter(Boolean);
+// Wörter: auch an Punkten trennen, damit «store.dji.com» die Wörter store, dji, com ergibt
+const wordsOf = (s) => (s || '').toLowerCase().split(/[^a-z0-9äöüéèàç+-]+/).filter(Boolean);
+// Allgemeine Wörter zählen nur halb, damit z.B. «DJI Store» zu Drohnen gehört und nicht zu Einkaufen
+const GENERIC_KW = new Set(['store', 'shop', 'tools', 'tool', 'event', 'events', 'news', 'code', 'library', 'package',
+  'api', 'local', 'network', 'netzwerk', 'website', 'drive', 'mail', 'e-mail', 'kamera', 'alarm', 'sport', 'foto',
+  'event', 'tickets', 'office', 'workflow', 'generator', 'converter', 'pdf', 'git', 'lan', 'nas']);
+const kwWeight = (kw) => (GENERIC_KW.has(kw) ? 0.5 : 1);
 
 function kwHit(kw, text, words) {
   if (kw.length <= 3 && !kw.includes('.')) return words.includes(kw);
@@ -41,12 +47,13 @@ function topicScores(item) {
     let sc = 0;
     let nameHit = 0;
     for (const kw of t.kw) {
-      if (kwHit(kw, name, nameWords)) { sc += 3; nameHit++; }
+      const wt = kwWeight(kw);
+      if (kwHit(kw, name, nameWords)) { sc += 3 * wt; nameHit++; }
       for (const l of links) {
         const title = (l.title || '').toLowerCase();
         const url = (l.url || '').toLowerCase();
-        if (l !== item.node && kwHit(kw, title, wordsOf(title))) sc += 1;
-        if (kwHit(kw, url, wordsOf(url.replace(/^https?:\/\//, '')))) sc += 1.5;
+        if (l !== item.node && kwHit(kw, title, wordsOf(title))) sc += 1 * wt;
+        if (kwHit(kw, url, wordsOf(url.replace(/^https?:\/\//, '')))) sc += 1.5 * wt;
       }
     }
     if (sc) scores.set(t.id, { sc: links.length > 1 ? sc / Math.sqrt(links.length) + nameHit * 2 : sc, nameHit });
