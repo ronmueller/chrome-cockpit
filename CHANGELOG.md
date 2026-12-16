@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.1.0
+- Radio in der Seitenleiste: Play/Stopp, Lautstärke, Senderwahl; Virgin Radio voreingestellt.
+- Wiedergabe im Hintergrund (Offscreen-Dokument): läuft weiter, wenn das Cockpit
+  geschlossen oder ein Link geöffnet wird.
+- Klick auf das Cockpit-Symbol in der Chrome-Leiste startet/stoppt das Radio (Badge ♪).
+- Senderliste verwalten: hinzufügen, umbenennen, entfernen.
+- Neue Berechtigung `offscreen` (ohne Warnung in Chrome).
+
 ## 5.0.1
 - «Cockpit Health» und der Knopf «Aufräumen» zeigen dieselbe Zahl (`tidyCounts`);
   optionale Vorschläge stehen im Tooltip.

@@ -58,6 +58,22 @@ Google-Konto synchronisiert. Es gibt keinen Server und keine externen Dienste.
 
 ![Befehlspalette](docs/screenshot-befehle.png)
 
+### Radio
+
+Mini-Player in der Seitenleiste (Abschnitt **Radio**):
+
+- **Play/Stopp**, Lautstärke und Senderwahl. Voreingestellt ist **Virgin Radio**
+  (MP3-Stream, 192 kbit/s).
+- Die Musik läuft im **Hintergrund** weiter – auch wenn du einen Link öffnest, den Tab
+  wechselst oder das Cockpit schliesst. Ein neues Cockpit zeigt den aktuellen Stand.
+- **Cockpit-Symbol in der Chrome-Leiste:** ein Klick startet oder stoppt das Radio;
+  läuft es, zeigt das Symbol ♪.
+- **Sender …** öffnet die Senderliste: weitere Sender mit Name und Stream-Adresse
+  hinzufügen, umbenennen oder entfernen (wird im Google-Konto gespeichert).
+- Beim Schliessen von Chrome stoppt das Radio.
+
+<img src="docs/screenshot-radio.png" alt="Radio in der Seitenleiste" width="240">
+
 ### Lesezeichen nach Bereichen
 
 - Zwei Bereiche: **Privat** und **Geschäft**, je ein Lesezeichenordner.
@@ -170,13 +186,16 @@ Die Suche zeigt auch Treffer im jeweils anderen Bereich an.
 
 ## Daten, Datenschutz und Berechtigungen
 
-Alles bleibt in Chrome. Es werden keine Daten an Dritte gesendet.
+Alles bleibt in Chrome. Es werden keine Daten an Dritte gesendet. Einzige Ausnahme: Wenn du das Radio startest,
+lädt Chrome den Audio-Stream direkt vom Sender (z.B. stream.streambase.ch / CH Media).
 
 | Daten | Speicherort | Synchronisiert |
 |---|---|---|
 | Lesezeichen | Chrome-Lesezeichen | ja (Google-Konto, durch Chrome) |
 | Einstellungen (`settings`, inkl. Favoriten) | `chrome.storage.sync` | ja |
 | Tab-Sets (`tabsets`) | `chrome.storage.sync` | ja |
+| Radiosender, Lautstärke (`settings.radio`) | `chrome.storage.sync` | ja |
+| Radio-Zustand (`radio`) | `chrome.storage.session` | nein, endet mit Chrome |
 | Auf-/Zuklapp-Zustand (`collapsed`) | `chrome.storage.local` | nein, pro Computer |
 | Spalten-Anordnung (`cols`) | `chrome.storage.local` | nein, pro Computer |
 | Ignorierte Vorschläge (`ignored`) | `chrome.storage.local` | nein |
@@ -186,6 +205,7 @@ Alles bleibt in Chrome. Es werden keine Daten an Dritte gesendet.
 | `bookmarks` | Lesezeichen lesen und ändern |
 | `storage` | Einstellungen und Zustand speichern |
 | `favicon` | Website-Icons aus dem Chrome-Cache anzeigen |
+| `offscreen` | Radio im Hintergrund abspielen (unsichtbare Abspielseite); Chrome zeigt dafür keine Warnung |
 | `tabs` | Tab-Sets: erkennen, welche Seiten schon offen sind, Tabs anpinnen (Chrome zeigt dafür «Browserverlauf lesen» an) |
 | `history` *(optional)* | Nur nach Zustimmung im Aufräumen-Panel: Nutzungsstatistik für Sortiervorschläge |
 
@@ -203,7 +223,10 @@ cockpit/
 │   ├── tabsets.js      # Tab-Sets: speichern/öffnen (Seite und Hintergrundskript)
 │   ├── pinned.js       # Panel «Angepinnte Tabs»
 │   ├── professional.js # Arbeitsbereich: Favoriten, Zuletzt verwendet, Health, Befehlspalette, Umschalter
-│   ├── background.js   # Service Worker: Tab-Sets beim Chrome-Start öffnen
+│   ├── background.js   # Service Worker: Tab-Sets beim Chrome-Start, Radio-Steuerung
+│   ├── radio-core.js   # Radio: Senderliste und Voreinstellungen (Seite und Service Worker)
+│   ├── radio.js        # Radio: Mini-Player in der Seitenleiste
+│   ├── offscreen.html/.js # Radio: unsichtbare Abspielseite
 │   └── icon*.png
 ├── docs/
 │   ├── architektur.md  # Aufbau, Datenmodell, Abläufe

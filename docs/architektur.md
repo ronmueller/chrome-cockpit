@@ -11,7 +11,8 @@ in dieser Reihenfolge als klassische Skripte (gemeinsamer globaler Gültigkeitsb
 5. `pinned.js` – Panel «Angepinnte Tabs»
 6. `professional.js` – Arbeitsbereich (Kopf, Favoriten, Zuletzt verwendet, Health, Befehlspalette, Umschalter)
 
-`background.js` ist der Service Worker; er lädt `tabsets.js` per `importScripts`.
+`background.js` ist der Service Worker; er lädt `tabsets.js` und `radio-core.js` per
+`importScripts`. Auf der Seite folgen nach `professional.js` noch `radio-core.js` und `radio.js`.
 
 ## Datenmodell
 
@@ -39,10 +40,11 @@ synchronisierte Leiste: `folderType === 'bookmarks-bar' && syncing`).
 
 | Schlüssel | Bereich | Inhalt |
 |---|---|---|
-| `settings` | sync | `folders{privat,geschaeft}`, `area`, `startArea`, `newTab`, `design`, `layout`, `density` (`compact`/`standard`), `favorites{privat,geschaeft}` (Lesezeichen-IDs), `autoOpenTabs`, `v` (Migrationsstand) |
+| `settings` | sync | `folders{privat,geschaeft}`, `area`, `startArea`, `newTab`, `design`, `layout`, `density` (`compact`/`standard`), `favorites{privat,geschaeft}` (Lesezeichen-IDs), `radio{stations,current,volume}`, `autoOpenTabs`, `v` (Migrationsstand) |
 | `tabsets` | sync | `{ privat: [{url,title}], geschaeft: [...] }` |
 | `collapsed` | local | `{ ordnerId: true/false }` – fehlt ein Eintrag: Gruppen offen, Untergruppen zugeklappt |
 | `cols` | local | `{ 'bereich:spaltenzahl': { ordnerId: spaltenIndex } }` |
+| `radio` | session | `{ status, station, error }` – Zustand des Radios |
 | `ignored` | local | `{ dupes: [schlüssel], tips: [schlüssel] }` |
 
 `settings.v` steuert einmalige Migrationen (v3: Standardansicht «Liste»; v4: alte Designs → «Studio»).
@@ -145,6 +147,26 @@ Favoriten (`settings.favorites[bereich]`, Lesezeichen-IDs) und «Zuletzt verwend
 `newtab.js` – dieselbe Zählung wie der Knopf «Aufräumen» (relevant: Duplikate, ähnliche
 Links, Zusammenführen, Zuordnen; optional im Tooltip).
 Die Befehlspalette sucht in festen Befehlen und allen Lesezeichen beider Bereiche.
+
+### Radio
+
+```
+radio.js (Seitenleiste) ──{type:'radio', cmd}──▶ background.js ──createDocument / {target:'offscreen'}──▶ offscreen.js (<audio>)
+        ▲                                              │                                                     │
+        └──── chrome.storage.session «radio» ◀─────────┴──────────── {type:'radio-state', status} ◀──────────┘
+```
+
+- **Abspielen** in einem Offscreen-Dokument (`reasons: ['AUDIO_PLAYBACK']`), damit die
+  Musik unabhängig vom Cockpit-Tab läuft. Beim ersten Start kommen Adresse und
+  Lautstärke über die URL (`offscreen.html?url=…&vol=…`), danach per Nachricht.
+- **Stopp** schliesst das Offscreen-Dokument.
+- **Zustand** (`stopped`, `loading`, `playing`, `error`) meldet die Abspielseite über
+  `audio`-Ereignisse; der Service Worker schreibt ihn nach `chrome.storage.session`,
+  setzt das Badge ♪ am Cockpit-Symbol, und alle offenen Cockpits zeigen ihn an.
+- **Klick auf das Cockpit-Symbol** (`chrome.action.onClicked`) schaltet um.
+- Sender und Lautstärke: `settings.radio = { stations: [{name, url}], current, volume }`.
+  Virgin Radio: `https://stream.streambase.ch/vrock/mp3-192/` (leitet auf den
+  Audio-Server von CH Media weiter).
 
 ## CSS
 
